@@ -2,6 +2,8 @@
 
 A static portfolio focused on AI application development and Python/backend engineering, with Generative AI, RAG, SQL, data analytics and full-stack work as supporting skills. It is built with semantic HTML, CSS, vanilla JavaScript and Vite, and deployed on Vercel.
 
+> **Status, 21 Dec 2026:** live on Vercel at `e58c474`; toolchain patch (vite 8.1.7) waiting on branch `audit-fixes/2026-12-16`. Handoff: [docs/PROJECT_HANDOFF.md](docs/PROJECT_HANDOFF.md).
+
 ## Interface refresh
 
 The current interface is a light-first, editorial portfolio with warm-neutral
