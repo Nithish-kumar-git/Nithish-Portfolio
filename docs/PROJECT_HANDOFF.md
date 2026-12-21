@@ -34,4 +34,4 @@ npm run qa:visual  # optional Playwright visual QA
 
 ## 5. Links
 
-[PR #1](https://github.com/Nithish-kumar-git/Nithish-Portfolio/pull/1) · [MASTER_PROJECT_STATUS](https://github.com/Nithish-kumar-git/Nithish-kumar-git/blob/main/docs/MASTER_PROJECT_STATUS.md)
+[PR #1](https://github.com/Nithish-kumar-git/Nithish-Portfolio/pull/1) · ecosystem overview: the owner's private `MASTER_PROJECT_STATUS.md`
