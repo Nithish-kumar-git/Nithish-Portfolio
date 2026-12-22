@@ -207,13 +207,16 @@ async function loadImages(page) {
 }
 
 async function revealPage(page) {
-  const elements = page.locator('.reveal');
-  const count = await elements.count();
-  for (let index = 0; index < count; index += 1) {
-    await elements.nth(index).scrollIntoViewIfNeeded();
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  const step = page.viewportSize().height / 2;
+  for (let top = 0; top < height; top += step) {
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), top);
+    await page.waitForTimeout(60);
   }
-  await page.waitForTimeout(100);
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(1600);
+  const hidden = await page.locator('.reveal').count();
+  if (hidden) throw new Error(`${hidden} element(s) stayed hidden after scrolling the whole page.`);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
 }
 
 async function overflowState(page) {
@@ -294,7 +297,7 @@ async function run() {
     const lightColor = await pageColor();
     await themeToggle.focus();
     await themeToggle.press('Enter');
-    await desktop.page.waitForTimeout(500);
+    await desktop.page.waitForTimeout(900);
     await assert(await themeToggle.getAttribute('aria-pressed') === 'true', 'Theme toggle did not report the dark theme.');
     await assert(await pageColor() !== lightColor, 'Theme toggle did not change the page colour.');
     await desktop.page.reload({ waitUntil: 'networkidle' });
@@ -305,8 +308,10 @@ async function run() {
     const caseStudies = [
       { key: 'fwms', title: 'Faculty Workload Management System', galleryCount: 4 },
       { key: 'finora', title: 'Finora', galleryCount: 6 },
-      { key: 'chit', title: 'Chit Fund Analytics', galleryCount: 3 },
-      { key: 'rag', title: 'Evidence-Grounded RAG', galleryCount: 0 },
+      { key: 'chit', title: 'Chit Fund Analytics', galleryCount: 4 },
+      { key: 'rag', title: 'Evidence-Grounded RAG', galleryCount: 2 },
+      { key: 'budget', title: 'Home Budget', galleryCount: 3 },
+      { key: 'upi', title: 'UPI Transaction Flow', galleryCount: 1 },
     ];
     for (const study of caseStudies) {
       const view = await openPage(browser, { width: 1440, height: 1100 }, events, { url: `${baseUrl}case-study.html?project=${study.key}` });
@@ -314,7 +319,7 @@ async function run() {
       record.overflow = await overflowState(view.page);
       await assert(!record.overflow.hasOverflow, `${study.key} case study has horizontal overflow.`);
       await assert(await view.page.getByRole('heading', { level: 1, name: study.title }).count() === 1, `${study.key} case study did not load directly.`);
-      if (study.galleryCount) {
+      if (study.galleryCount > 1) {
         const gallery = view.page.locator('[data-gallery]');
         await assert(await gallery.count() === 1, `${study.key} case study gallery is missing.`);
         await assert(await gallery.locator('[data-gallery-thumb]').count() === study.galleryCount, `${study.key} gallery thumbnail count is wrong.`);
@@ -342,8 +347,12 @@ async function run() {
         await gallery.screenshot({ path: resolve(outputDir, `gallery-${study.key}-desktop-1440.png`) });
         results.screenshots.push(`gallery-${study.key}-desktop-1440.png`);
       } else {
-        await assert(await view.page.locator('.case-flow').count() === 1, 'RAG case study is missing its labelled implementation flow.');
-        record.gallery = 'no verified UI captures available; labelled workflow representation present';
+        await assert(await view.page.locator('[data-gallery-image]').count() === 1, `${study.key} case study image is missing.`);
+        await assert(await view.page.locator('[data-gallery-next]').count() === 0, `${study.key} has gallery controls for a single image.`);
+        record.gallery = 'single image without gallery controls';
+      }
+      if (study.key === 'rag') {
+        await assert(await view.page.locator('.case-flow li').count() === 3, 'RAG case study is missing its labelled implementation flow.');
       }
       if (study.key === 'fwms') {
         await assert(await view.page.locator('a[href="https://fwms-recruiter-demo.vercel.app/"]').count() === 1, 'FWMS case study does not use the isolated recruiter demo URL.');
@@ -399,8 +408,8 @@ async function run() {
       const rect = card.getBoundingClientRect();
       return rect.left >= 0 && rect.right <= innerWidth;
     }));
-    await assert(projectCards.length === 4 && projectCards.every(Boolean), 'All four projects should be fully visible in the mobile column.');
-    results.interactions.mobileProjects = 'all four cards fit the viewport width';
+    await assert(projectCards.length === 6 && projectCards.every(Boolean), 'All six projects should be fully visible in the mobile column.');
+    results.interactions.mobileProjects = 'all six cards fit the viewport width';
 
     const mobileCase = await openPage(browser, { width: 390, height: 844 }, events, { hasTouch: true, isMobile: true, url: `${baseUrl}case-study.html?project=fwms` });
     results.caseStudies.fwms.mobileImages = await loadImages(mobileCase.page);
@@ -426,11 +435,11 @@ async function run() {
     const reducedContext = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
     const reducedPage = await reducedContext.newPage();
     await reducedPage.goto(baseUrl, { waitUntil: 'networkidle' });
-    const reduced = await reducedPage.locator('.reveal').first().evaluate((element) => ({
-      opacity: getComputedStyle(element).opacity,
+    const reduced = await reducedPage.evaluate(() => ({
+      visible: [...document.querySelectorAll('.project, .section-heading, .records li')].every((element) => getComputedStyle(element).opacity === '1'),
       motion: matchMedia('(prefers-reduced-motion: reduce)').matches,
     }));
-    await assert(reduced.motion && reduced.opacity === '1', 'Reduced-motion page leaves reveal content hidden.');
+    await assert(reduced.motion && reduced.visible, 'Reduced-motion page leaves content hidden.');
     results.reducedMotion = { ...reduced, passed: true };
     await reducedContext.close();
 

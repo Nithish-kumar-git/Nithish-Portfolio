@@ -1,8 +1,22 @@
 # Portfolio website — maintenance handoff
 
-Updated 22 October 2026 (Asia/Calcutta). This handoff governs factual content and safe resumption of the static portfolio.
+Updated 22 December 2026 (Asia/Calcutta). This handoff governs factual content and safe resumption of the static portfolio.
 
-## Design refresh — 22 December 2026 (pull request, not yet released)
+## Second design round — 22 December 2026
+
+- One font (Mona Sans), a deeper blue palette with marigold for the main action,
+  and motion through `src/reveal.js`, CSS scroll timelines and view transitions.
+- Six projects instead of four: Home Budget and the UPI requirements study were
+  added, and every description was checked against its repository.
+- Every project image was replaced. The previous Finora captures showed an older
+  interface, and the FWMS Reports and Chit Fund captures were not suitable for a
+  public page. All new captures use fictional or synthetic data; see
+  `docs/CASE_STUDY_AUDIT.md`.
+- RAG now has two captures of its real interface, labelled as an offline test
+  model. Live Gemini/pgvector remains not re-verified.
+- Sections below this one are history and describe earlier versions.
+
+## Design refresh — 22 December 2026 (released, PR #2, `3cf11fa`)
 
 - New visual system in `src/styles.css` (replaces `redesign.css`), a shared
   light/dark toggle in `src/theme.js`, self-hosted fonts, and WebP captures in

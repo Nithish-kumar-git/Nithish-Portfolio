@@ -2,60 +2,34 @@
 
 A static portfolio focused on AI application development and Python/backend engineering, with Generative AI, RAG, SQL, data analytics and full-stack work as supporting skills. It is built with semantic HTML, CSS, vanilla JavaScript and Vite, and deployed on Vercel.
 
-## Interface refresh
+## Interface
 
-The interface uses a cobalt hero and contact band, a cool neutral page and a
-marigold accent, with Bricolage Grotesque headings and Manrope body text (both
-self-hosted from `public/fonts`, SIL Open Font License). It follows the system
-light or dark theme and has a toggle that remembers the visitor's choice.
+- **Type:** Mona Sans throughout, one self-hosted variable font (SIL Open Font
+  License). Headings use its wider cut and body text its normal width.
+- **Colour:** deep ink blue for the hero and contact band, a clearer blue for
+  links and buttons, and marigold kept for the main action only. Each project
+  sits on a tint of its own interface colour. Light and dark themes follow the
+  system, and the toggle remembers the visitor's choice.
+- **Motion:** `src/reveal.js` raises content into place as it is scrolled to.
+  Only content that starts below the fold is ever hidden, and never without
+  JavaScript or with reduced motion. Scroll-linked effects and page-to-page
+  transitions are progressive: older browsers simply show the page.
 
-The static Vite architecture is unchanged. The page has responsive navigation
-that marks the current section, a visible focus treatment and reduced-motion
-support. Project images open into their case study with a cross-page view
-transition where the browser supports it, and as a normal link elsewhere.
-Screenshots are WebP in two sizes (960 and 1920 pixels wide).
+The education section reflects the verified record: MCA CGPA **8.97 / 10**
+(2026), BCA CGPA **8.20 / 10** (2024), HSC **85.86%** (2021) and SSC **80.40%**
+(2019). All Resume links open `public/Nithish_Kumar_V_Resume.pdf`.
 
-All four projects are visible without a carousel: FWMS and RAG as wide rows,
-Finora and Chit Fund Analytics side by side, and one column on phones. The
-education section reflects the verified record: MCA CGPA **8.97 / 10** (2026),
-BCA CGPA **8.20 / 10** (2024), HSC **85.86%** (2021) and SSC **80.40%** (2019).
+## Projects and case studies
 
-The bundled resume at `public/Nithish_Kumar_V_Resume.pdf` reflects the verified
-MCA and BCA grades, 2026 MCA graduation, and current AI application development
-and Python/backend positioning. All Resume links open this file.
+Six projects are listed on the homepage. Each has a page at
+`/case-study.html?project=` followed by `fwms`, `finora`, `chit`, `rag`,
+`budget` or `upi`. Their text and galleries live in `src/case-study.js`.
 
-The work section uses genuine project imagery where it is available:
-
-- FWMS: HOD recruiter-demo dashboard capture.
-- Finora: synthetic-household production dashboard capture.
-- Chit Fund Analytics: illustrative dashboard capture using fictional data.
-- Evidence-Grounded RAG: no screenshot is represented as a product capture. It
-  is a local-only demo with no public deployment, so its card uses a clearly
-  labelled workflow representation instead.
-
-Project links are intentionally explicit: live applications are labelled as
-such, repository links are labelled **Source**, and the RAG project has only a
-source link. Claims and release limitations are maintained in the project cards
-and case studies rather than being implied by visual polish.
-
-## Detailed case studies
-
-Each concise project card now links to a directly shareable case study at
-`/case-study.html?project=fwms`, `finora`, `chit` or `rag`. The case-study
-page is a Vite multi-page entry, not a client-side route that depends on the
-homepage loading first.
-
-- FWMS has four genuine recruiter-demo captures; Finora has six genuine
-  synthetic-household captures; and Chit Fund Analytics has three genuine app
-  captures. Their galleries include captions, thumbnail selection, pointer and
-  keyboard controls, touch-friendly controls, and a focus-safe lightbox.
-- Evidence-Grounded RAG deliberately has no gallery: no verified UI capture is
-  available in this checkout, so it shows a clearly labelled implementation
-  flow instead of fictional imagery.
-- The homepage remains a summary. Its case-study links, as well as the visible
-  demo and source destinations, retain the project-specific boundaries.
-- `docs/CASE_STUDY_AUDIT.md` records every available visual asset, its evidence
-  boundary, and the certification evidence used by the portfolio.
+Every screenshot was captured on 22 December 2026 from the current code of each
+project, running locally with fictional or synthetic data. How each one was made
+is recorded in `docs/CASE_STUDY_AUDIT.md`. **Never publish a capture that shows
+real people or real financial records**; both the institutional FWMS and the
+signed-in Chit Fund app hold them.
 
 [![Portfolio](https://img.shields.io/badge/Live_portfolio-Vercel-0EA5E9?logo=vercel)](https://nithish-portfolio-seven.vercel.app/)
 [![GitHub](https://img.shields.io/badge/GitHub-Nithish--kumar--git-181717?logo=github)](https://github.com/Nithish-kumar-git)
@@ -81,7 +55,7 @@ FWMS is a faculty workload management system with a PostgreSQL-backed data model
 
 ### Chit Fund Analytics
 
-An authenticated personal chit-fund tracker separating source messages, expected calculations, reviewed discrepancies and recorded cash flow. It includes statements and exports, but remains blocked on import semantics, historical dates, atomic ingestion, correction concurrency, verification races and stronger database constraints.
+An authenticated personal chit-fund tracker that keeps source messages, expected calculations, reviewed discrepancies and recorded cash flow separate, with statements and exports. Human review is still required, and it is not production-ready financial software.
 
 - Authenticated app: <https://chitfund-analytics.vercel.app/>
 - Source: <https://github.com/Nithish-kumar-git/chitfund-analytics>
@@ -91,6 +65,19 @@ An authenticated personal chit-fund tracker separating source messages, expected
 A supervised local React/FastAPI/PostgreSQL-pgvector/Gemini demonstration for synthetic PDF/TXT documents. Its evaluator supports mocks and an explicitly authorized live mode. Citation/quote integrity does not prove semantic entailment, and there is no public deployment.
 
 - Source: <https://github.com/Nithish-kumar-git/evidence-grounded-rag>
+
+### Home Budget
+
+A browser-only income and expense tracker in plain HTML, CSS and JavaScript. Entries stay in local storage.
+
+- App: <https://nithish-kumar-git.github.io/Expenses-tracker/>
+- Source: <https://github.com/Nithish-kumar-git/Expenses-tracker>
+
+### UPI Transaction Flow
+
+A written requirements analysis of a UPI payment, with failure scenarios, requirements and test cases. It is a document, not software.
+
+- Source: <https://github.com/Nithish-kumar-git/upi-transaction-flow-analysis>
 
 ## Local development
 
