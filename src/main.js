@@ -1,93 +1,87 @@
-import './redesign.css';
+import './styles.css';
+import './theme.js';
 
 const header = document.querySelector('[data-header]');
 const menuToggle = document.querySelector('[data-menu-toggle]');
 const mobileMenu = document.querySelector('[data-mobile-menu]');
 const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-let lastMenuTrigger = null;
 
+/* Mobile menu */
 function setMenu(open, returnFocus = true) {
   if (!menuToggle || !mobileMenu) return;
   menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   mobileMenu.hidden = !open;
+  header?.classList.toggle('site-header--menu', open);
   document.body.classList.toggle('menu-open', open);
-  if (open) {
-    lastMenuTrigger = menuToggle;
-    mobileMenu.querySelector('a')?.focus();
-  } else if (returnFocus) {
-    lastMenuTrigger?.focus();
-  }
+  if (open) mobileMenu.querySelector('a')?.focus();
+  else if (returnFocus) menuToggle.focus();
 }
 
-menuToggle?.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
+const menuIsOpen = () => menuToggle?.getAttribute('aria-expanded') === 'true';
+menuToggle?.addEventListener('click', () => setMenu(!menuIsOpen()));
 mobileMenu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
   setMenu(false, false);
-  if (!link.hash) return;
-  document.querySelector(link.hash)?.focus({ preventScroll: true });
+  if (link.hash) document.querySelector(link.hash)?.focus({ preventScroll: true });
 }));
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') setMenu(false);
+  if (event.key === 'Escape' && menuIsOpen()) setMenu(false);
+});
+window.matchMedia('(min-width: 861px)').addEventListener('change', (event) => {
+  if (event.matches && menuIsOpen()) setMenu(false, false);
 });
 
-const updateHeader = () => header?.classList.toggle('site-header--raised', window.scrollY > 16);
-window.addEventListener('scroll', updateHeader, { passive: true });
-updateHeader();
-
-document.querySelectorAll('[data-project-carousel]').forEach((carousel) => {
-  const track = carousel.querySelector('[data-carousel-track]');
-  const previous = carousel.querySelector('[data-carousel-previous]');
-  const next = carousel.querySelector('[data-carousel-next]');
-  if (!track || !previous || !next) return;
-
-  const updateControls = () => {
-    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-    previous.disabled = track.scrollLeft <= 1;
-    next.disabled = track.scrollLeft >= maxScroll - 1;
-  };
-  const move = (direction) => {
-    const card = track.querySelector('.project');
-    const gap = Number.parseFloat(getComputedStyle(track).gap) || 0;
-    const distance = (card?.getBoundingClientRect().width || track.clientWidth * 0.8) + gap;
-    track.scrollBy({ left: distance * direction, behavior: motionQuery.matches ? 'auto' : 'smooth' });
-  };
-
-  previous.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
-  track.addEventListener('scroll', updateControls, { passive: true });
-  track.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      move(event.key === 'ArrowLeft' ? -1 : 1);
-    }
-  });
-  new ResizeObserver(updateControls).observe(track);
-  updateControls();
-});
-
-if (!motionQuery.matches) {
-  const observer = new IntersectionObserver((entries, currentObserver) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        currentObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -36px' });
-  document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
-} else {
-  document.querySelectorAll('.reveal').forEach((element) => element.classList.add('is-visible'));
+/* The header is transparent over the blue hero and solid once it has scrolled past. */
+const hero = document.querySelector('.hero');
+if (header && hero) {
+  new IntersectionObserver(([entry]) => {
+    header.classList.toggle('site-header--raised', !entry.isIntersecting);
+  }, { rootMargin: '-72px 0px 0px' }).observe(hero);
 }
 
-document.querySelectorAll('[data-dialog]').forEach((trigger) => {
-  trigger.addEventListener('click', () => document.getElementById(trigger.dataset.dialog)?.showModal());
-});
-document.querySelectorAll('[data-close-dialog]').forEach((button) => {
-  button.addEventListener('click', () => button.closest('dialog')?.close());
-});
-document.querySelectorAll('dialog').forEach((dialog) => {
-  dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+/* Mark the section being read in the navigation. */
+const navLinks = [...document.querySelectorAll('[data-nav-links] a')];
+const sections = navLinks.map((link) => document.querySelector(link.hash)).filter(Boolean);
+const visibleSections = new Set();
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) visibleSections.add(entry.target);
+    else visibleSections.delete(entry.target);
+  });
+  const current = sections.findLast((section) => visibleSections.has(section));
+  navLinks.forEach((link) => {
+    if (current && link.hash === `#${current.id}`) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+}, { rootMargin: '-40% 0px -55%' });
+sections.forEach((section) => sectionObserver.observe(section));
+
+/* Project media settles into place on first view. Text is never hidden. */
+const revealed = document.querySelectorAll('.reveal');
+if (motionQuery.matches) {
+  revealed.forEach((element) => element.classList.add('is-visible'));
+} else {
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.2 });
+  revealed.forEach((element) => revealObserver.observe(element));
+}
+
+/* Name the clicked project's image so browsers that support cross-page
+   view transitions morph it into the case-study gallery. */
+document.querySelectorAll('a[href^="/case-study.html"]').forEach((link) => {
+  link.addEventListener('click', () => {
+    document.querySelectorAll('[data-shot]').forEach((shot) => { shot.style.viewTransitionName = ''; });
+    const shot = link.closest('.project')?.querySelector('[data-shot]');
+    if (shot) shot.style.viewTransitionName = 'project-shot';
+  });
 });
 
+/* Copy email */
 const copyButton = document.querySelector('[data-copy-email]');
 const copyStatus = document.querySelector('[data-copy-status]');
 copyButton?.addEventListener('click', async () => {
@@ -95,6 +89,6 @@ copyButton?.addEventListener('click', async () => {
     await navigator.clipboard.writeText(copyButton.dataset.email);
     copyStatus.textContent = 'Email copied.';
   } catch {
-    copyStatus.textContent = 'Copy unavailable — select the address above.';
+    copyStatus.textContent = 'Copy is unavailable here. Select the address above instead.';
   }
 });

@@ -2,6 +2,20 @@
 
 Updated 22 October 2026 (Asia/Calcutta). This handoff governs factual content and safe resumption of the static portfolio.
 
+## Design refresh — 22 December 2026 (pull request, not yet released)
+
+- New visual system in `src/styles.css` (replaces `redesign.css`), a shared
+  light/dark toggle in `src/theme.js`, self-hosted fonts, and WebP captures in
+  place of the PNG files named in older notes below.
+- Removed: the project carousel, the quick-overview dialogs (their limits are
+  stated on the cards and in the case studies) and the floating hero notes.
+- Factual boundaries are unchanged: FWMS and Finora are labelled synthetic,
+  Chit Fund requires human review, and RAG is local with live Gemini/pgvector
+  not re-verified. The RAG card art is an illustration and is labelled as one.
+- `npm run qa:visual` covers the theme toggle and mobile project cards instead
+  of the removed carousel and dialogs. Off Windows, set
+  `PORTFOLIO_BROWSER_EXECUTABLE` to a Chrome or Chromium path.
+
 ## Current profile and education record — 27 October 2026
 
 - Primary positioning: **AI Application Development | Python & Backend
