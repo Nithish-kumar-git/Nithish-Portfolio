@@ -284,18 +284,22 @@ async function run() {
     }));
     await assert(results.desktop.fwmsPresentation.objectFit === 'contain', 'FWMS capture is not presented without cropping.');
     await desktop.page.locator('.project--featured').hover();
-    await desktop.page.locator('[data-dialog="fwms-dialog"]').focus();
+    await desktop.page.locator('.project--featured .project__actions a').first().focus();
     results.interactions.projectCardHoverAndFocus = 'passed';
     await desktop.page.screenshot({ path: resolve(outputDir, 'desktop-1440.png'), fullPage: true });
     results.screenshots.push('desktop-1440.png');
 
-    const dialogTrigger = desktop.page.locator('[data-dialog="finora-dialog"]');
-    await dialogTrigger.focus();
-    await dialogTrigger.press('Enter');
-    await assert(await desktop.page.locator('#finora-dialog').evaluate((dialog) => dialog.open), 'Finora dialog did not open from the keyboard.');
-    await desktop.page.keyboard.press('Escape');
-    await assert(await dialogTrigger.evaluate((trigger) => document.activeElement === trigger), 'Dialog did not restore focus to its trigger.');
-    results.interactions.dialogFocusReturn = 'passed';
+    const themeToggle = desktop.page.locator('[data-theme-toggle]');
+    const pageColor = () => desktop.page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const lightColor = await pageColor();
+    await themeToggle.focus();
+    await themeToggle.press('Enter');
+    await desktop.page.waitForTimeout(500);
+    await assert(await themeToggle.getAttribute('aria-pressed') === 'true', 'Theme toggle did not report the dark theme.');
+    await assert(await pageColor() !== lightColor, 'Theme toggle did not change the page colour.');
+    await desktop.page.reload({ waitUntil: 'networkidle' });
+    await assert(await pageColor() !== lightColor, 'Chosen theme did not persist after a reload.');
+    results.interactions.themeToggle = 'keyboard toggle and persistence passed';
     await desktop.context.close();
 
     const caseStudies = [
@@ -330,6 +334,8 @@ async function run() {
         await enlarge.focus();
         await enlarge.press('Enter');
         await assert(await view.page.locator('[data-lightbox]').evaluate((dialog) => dialog.open), `${study.key} lightbox did not open.`);
+        await view.page.keyboard.press('ArrowRight');
+        await assert(await view.page.locator('[data-lightbox-image]').getAttribute('src') !== beforeSrc, `${study.key} lightbox did not follow the arrow keys.`);
         await view.page.keyboard.press('Escape');
         await assert(await enlarge.evaluate((trigger) => document.activeElement === trigger), `${study.key} lightbox did not restore focus.`);
         record.gallery = 'next, keyboard navigation, thumbnail set and lightbox focus return passed';
@@ -354,10 +360,6 @@ async function run() {
     results.tablet.overflow = await overflowState(tablet.page);
     await assert(!results.tablet.overflow.hasOverflow, 'Tablet page has horizontal overflow.');
     await assert(results.tablet.images.every((image) => image.loaded), 'One or more tablet images failed to load.');
-    results.tablet.carousel = await tablet.page.locator('[data-carousel-track]').evaluate((track) => ({
-      scrollWidth: track.scrollWidth, clientWidth: track.clientWidth, scrollable: track.scrollWidth > track.clientWidth,
-    }));
-    await assert(results.tablet.carousel.scrollable, 'Tablet project carousel is not horizontally scrollable.');
     await tablet.page.screenshot({ path: resolve(outputDir, 'tablet-768.png'), fullPage: true });
     results.screenshots.push('tablet-768.png');
     await tablet.context.close();
@@ -393,34 +395,12 @@ async function run() {
     await assert(await mobile.page.locator('#work').evaluate((section) => document.activeElement === section), 'Mobile navigation did not move focus to its destination.');
     results.interactions.mobileNavigationFocus = 'passed';
 
-    const projectTrack = mobile.page.locator('[data-carousel-track]');
-    const carouselNext = mobile.page.locator('[data-carousel-next]');
-    const carouselPrevious = mobile.page.locator('[data-carousel-previous]');
-    await projectTrack.scrollIntoViewIfNeeded();
-    const carouselBefore = await projectTrack.evaluate((track) => ({
-      scrollLeft: track.scrollLeft, scrollWidth: track.scrollWidth, clientWidth: track.clientWidth,
+    const projectCards = await mobile.page.locator('.project').evaluateAll((cards) => cards.map((card) => {
+      const rect = card.getBoundingClientRect();
+      return rect.left >= 0 && rect.right <= innerWidth;
     }));
-    await assert(carouselBefore.scrollWidth > carouselBefore.clientWidth, 'Mobile project carousel is not horizontally scrollable.');
-    await carouselNext.click();
-    await mobile.page.waitForTimeout(350);
-    const carouselAfterPointer = await projectTrack.evaluate((track) => track.scrollLeft);
-    await assert(carouselAfterPointer > carouselBefore.scrollLeft, 'Mobile project carousel pointer control did not advance.');
-    await carouselNext.focus();
-    await carouselNext.press('Enter');
-    await mobile.page.waitForTimeout(350);
-    const carouselAfterKeyboard = await projectTrack.evaluate((track) => track.scrollLeft);
-    await assert(carouselAfterKeyboard >= carouselAfterPointer, 'Mobile project carousel keyboard control did not advance.');
-    await projectTrack.focus();
-    await projectTrack.press('ArrowRight');
-    await mobile.page.waitForTimeout(350);
-    const carouselAfterArrow = await projectTrack.evaluate((track) => track.scrollLeft);
-    await assert(carouselAfterArrow >= carouselAfterKeyboard, 'Mobile project carousel did not respond to ArrowRight.');
-    const previousBounds = await carouselPrevious.boundingBox();
-    await assert(previousBounds, 'Mobile project carousel previous control is not visible.');
-    await mobile.page.touchscreen.tap(previousBounds.x + previousBounds.width / 2, previousBounds.y + previousBounds.height / 2);
-    await mobile.page.waitForTimeout(350);
-    await assert(await projectTrack.evaluate((track) => track.scrollLeft) < carouselAfterArrow, 'Mobile project carousel touch control did not move back.');
-    results.interactions.mobileProjectCarousel = 'pointer, keyboard and touch passed';
+    await assert(projectCards.length === 4 && projectCards.every(Boolean), 'All four projects should be fully visible in the mobile column.');
+    results.interactions.mobileProjects = 'all four cards fit the viewport width';
 
     const mobileCase = await openPage(browser, { width: 390, height: 844 }, events, { hasTouch: true, isMobile: true, url: `${baseUrl}case-study.html?project=fwms` });
     results.caseStudies.fwms.mobileImages = await loadImages(mobileCase.page);

@@ -1,5 +1,6 @@
-import './redesign.css';
+import './styles.css';
 import './case-study.css';
+import './theme.js';
 
 const sourceLinks = {
   fwms: 'https://github.com/Nithish-kumar-git/fwms-workload-system',
@@ -10,17 +11,15 @@ const sourceLinks = {
 
 const studies = {
   fwms: {
-    number: '01 / 04',
     name: 'Faculty Workload Management System',
-    eyebrow: 'Synthetic-data recruiter demo',
-    status: 'Public demo · synthetic data',
+    status: 'Live demo with synthetic data',
     overview: 'A role-based workflow for collecting faculty preferences, setting up an academic cycle and reviewing workload allocation. The public recruiter path is an isolated synthetic-data demo, deliberately separate from the institutional application.',
     audience: 'Designed for faculty, timetable coordinators and HOD-level reviewers who need to move from preference collection to workload review with clear roles and records.',
     gallery: [
-      { src: '/images/dashboard.png', alt: 'FWMS HOD dashboard with workload management options', caption: 'HOD dashboard — genuine capture from the recruiter-demo workflow.' },
-      { src: '/images/preferences.png', alt: 'FWMS subject preference screen', caption: 'Subject preferences — genuine capture of the faculty-facing workflow.' },
-      { src: '/images/workload.png', alt: 'FWMS workload allocation screen', caption: 'Workload allocation — genuine capture of the allocation workflow.' },
-      { src: '/images/login.png', alt: 'FWMS recruiter demo login screen', caption: 'Recruiter demo entry — genuine capture of the synthetic-data experience.' },
+      { src: '/images/dashboard.webp', alt: 'FWMS HOD dashboard with workload management options', caption: 'HOD dashboard in the recruiter demo.' },
+      { src: '/images/preferences.webp', alt: 'FWMS subject preference screen', caption: 'Subject preferences, as faculty see them.' },
+      { src: '/images/workload.webp', alt: 'FWMS workload allocation screen', caption: 'Workload allocation.' },
+      { src: '/images/login.webp', alt: 'FWMS recruiter demo login screen', caption: 'Recruiter demo sign-in, with synthetic data.' },
     ],
     features: ['Role-based application flow for faculty, coordinator and HOD review.', 'Subject preference collection and semester/cycle context.', 'A five-pass allocation fallback that progressively relaxes constraints to improve allocation feasibility.', 'Workload reporting and Excel exports.', 'A separate recruiter demo that keeps public exploration on synthetic data.'],
     stack: ['React', 'TypeScript', 'Vite', 'FastAPI', 'PostgreSQL', 'Docker'],
@@ -31,19 +30,17 @@ const studies = {
     links: [{ label: 'Open recruiter demo', href: 'https://fwms-recruiter-demo.vercel.app/' }, { label: 'View source', href: sourceLinks.fwms }],
   },
   finora: {
-    number: '02 / 04',
     name: 'Finora',
-    eyebrow: 'Synthetic household finance demo',
-    status: 'Public demo · browser-local edits',
+    status: 'Live demo, edits stay in your browser',
     overview: 'A financial-tracking interface for a fictional household, covering expenses, budgets, assets, goals, reports and an assisted chat workflow. The public experience is a synthetic demo; it is not a personal cloud-finance product.',
     audience: 'A portfolio demonstration of household finance workflows and reviewable local state, intended for recruiters and technical reviewers rather than real household record-keeping.',
     gallery: [
-      { src: '/images/fft-dashboard.png', alt: 'Finora synthetic household dashboard with finance overview', caption: 'Dashboard — genuine production capture using the fictional demo household.' },
-      { src: '/images/fft-expenses.png', alt: 'Finora expense history screen', caption: 'Expense history — genuine capture of categories, filters and monthly records.' },
-      { src: '/images/fft-milestones.png', alt: 'Finora goals and milestones screen', caption: 'Goals and milestones — genuine capture of the planning workflow.' },
-      { src: '/images/fft-report.png', alt: 'Finora report screen with financial summaries', caption: 'Reports — genuine capture of the local financial-summary workflow.' },
-      { src: '/images/fft-chatbot.png', alt: 'Finora assistant chat screen', caption: 'Assistant — genuine capture of the synthetic-context chat experience.' },
-      { src: '/images/fft-auth.png', alt: 'Finora application entry screen', caption: 'Application entry — genuine capture from the Finora project.' },
+      { src: '/images/fft-dashboard.webp', alt: 'Finora synthetic household dashboard with finance overview', caption: 'Dashboard for the fictional demo household.' },
+      { src: '/images/fft-expenses.webp', alt: 'Finora expense history screen', caption: 'Expense history with categories, filters and monthly records.' },
+      { src: '/images/fft-milestones.webp', alt: 'Finora goals and milestones screen', caption: 'Goals and milestones.' },
+      { src: '/images/fft-report.webp', alt: 'Finora report screen with financial summaries', caption: 'Reports with local financial summaries.' },
+      { src: '/images/fft-chatbot.webp', alt: 'Finora assistant chat screen', caption: 'Assistant chat, using synthetic context.' },
+      { src: '/images/fft-auth.webp', alt: 'Finora application entry screen', caption: 'Application entry.' },
     ],
     features: ['Local expense, budget, asset, goal and report workflows.', 'A public synthetic household that can be explored without an account.', 'Browser-local demo edits and a reset flow.', 'A chat route built around server-owned fictional context rather than browser financial entries.'],
     stack: ['React', 'Vite', 'React Router', 'Zustand', 'FastAPI', 'PostgreSQL', 'Gemini'],
@@ -54,16 +51,14 @@ const studies = {
     links: [{ label: 'Open live demo', href: 'https://scintillating-donut-a597ff.netlify.app/' }, { label: 'View source', href: sourceLinks.finora }],
   },
   chit: {
-    number: '03 / 04',
     name: 'Chit Fund Analytics',
-    eyebrow: 'Review-assisted financial workflow',
-    status: 'Live app · human review required',
+    status: 'Live app, human review required',
     overview: 'An authenticated tracking workflow that separates source messages, expected calculations, reviewed discrepancies and cash-flow records. The design makes the review step explicit rather than presenting calculations as an authoritative financial record.',
     audience: 'A portfolio-scale workflow for a reviewer who needs to inspect source inputs, calculation expectations and discrepancies before relying on a recorded financial view.',
     gallery: [
-      { src: '/images/chit-sc-dashboard.png', alt: 'Chit Fund Analytics financial overview dashboard', caption: 'Command center — genuine capture of the financial overview.' },
-      { src: '/images/chit-sc-detail.png', alt: 'Chit Fund Analytics chit detail screen', caption: 'Chit detail — genuine capture of the selected group workflow.' },
-      { src: '/images/chit-sc-rounds.png', alt: 'Chit Fund Analytics rounds screen', caption: 'Rounds — genuine capture of the contribution and review view.' },
+      { src: '/images/chit-sc-dashboard.webp', alt: 'Chit Fund Analytics financial overview dashboard', caption: 'Command center with the financial overview.' },
+      { src: '/images/chit-sc-detail.webp', alt: 'Chit Fund Analytics chit detail screen', caption: 'Chit detail for a selected group.' },
+      { src: '/images/chit-sc-rounds.webp', alt: 'Chit Fund Analytics rounds screen', caption: 'Rounds, with contributions and review status.' },
     ],
     features: ['Authenticated views for source information, expected calculations and recorded cash flow.', 'Explicit discrepancy/review treatment rather than a silent calculation pipeline.', 'Financial overview and individual chit/round detail screens.'],
     stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL'],
@@ -74,10 +69,8 @@ const studies = {
     links: [{ label: 'Open live app', href: 'https://chitfund-analytics.vercel.app/' }, { label: 'View source', href: sourceLinks.chit }],
   },
   rag: {
-    number: '04 / 04',
     name: 'Evidence-Grounded RAG',
-    eyebrow: 'Supervised local workflow',
-    status: 'Local only · no public deployment',
+    status: 'Local demo, no public deployment',
     overview: 'A local demonstration for asking questions about synthetic PDF or TXT documents, then reviewing retrieved support. It aims to make citations, literal quote checks and abstention visible instead of treating a generated answer as sufficient evidence.',
     audience: 'A supervised local demonstration for a reviewer who wants to inspect evidence returned alongside an answer and test an unsupported question.',
     gallery: [],
@@ -86,7 +79,7 @@ const studies = {
     architecture: 'The documented local workflow is: synthetic document → chunking and retrieval → evidence-backed answer or abstention. The source validates source/quote relationships. A public deployment is not included, and the current live Gemini/pgvector path was not re-verified for this portfolio release.',
     decisions: ['Use synthetic documents for supervised demonstrations.', 'Expose retrieved support and abstention instead of implying an answer is inherently reliable.', 'Keep the portfolio claim scoped to the documented local workflow.'],
     testing: 'The local repository includes offline route/client checks and historical evaluation records. They do not renew live Gemini, pgvector or deployment verification, so no current live-integration metric is asserted here.',
-    limits: 'No verified product screenshot or architecture capture is available in this portfolio checkout, and there is no public deployment. Live Gemini and pgvector integration remain unverified in the current documented environment.',
+    limits: 'There is no public deployment. Live Gemini and pgvector integration remain unverified in the current documented environment.',
     links: [{ label: 'View source', href: sourceLinks.rag }],
   },
 };
@@ -100,27 +93,46 @@ const currentIndex = studyKeys.indexOf(projectKey);
 const previous = studyKeys[(currentIndex + studyKeys.length - 1) % studyKeys.length];
 const next = studyKeys[(currentIndex + 1) % studyKeys.length];
 
-const externalLink = ({ label, href }) => `<a class="button button--secondary" href="${href}" target="_blank" rel="noopener">${label} <span aria-hidden="true">↗</span></a>`;
+const externalLink = ({ label, href }, index) => `<a class="button ${index === 0 ? 'button--primary' : 'button--outline'}" href="${href}" target="_blank" rel="noopener">${label}</a>`;
 const list = (items) => `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
 
+const small = (src) => src.replace('.webp', '-960.webp');
+const statusClass = { fwms: 'status--live', finora: 'status--live', chit: 'status--caution' }[projectKey] ?? '';
+
 const galleryMarkup = project.gallery.length ? `
-  <section class="case-section case-section--gallery" aria-labelledby="gallery-title">
-    <div class="case-section__heading"><div><p class="eyebrow">Genuine interface captures</p><h2 id="gallery-title">The workflow, in view.</h2></div><p>Use the controls, thumbnails or arrow keys to review the available captures. Select the image to enlarge it.</p></div>
-    <div class="case-gallery" data-gallery tabindex="0" aria-roledescription="carousel" aria-label="${project.name} screenshot gallery">
-      <div class="case-gallery__stage"><button class="case-gallery__image-button" type="button" data-enlarge aria-label="Enlarge current image"><img data-gallery-image src="${project.gallery[0].src}" alt="${project.gallery[0].alt}" width="1920" height="1080" /></button><div class="case-gallery__caption"><p data-gallery-caption>${project.gallery[0].caption}</p><span data-gallery-counter>1 / ${project.gallery.length}</span></div><button class="case-gallery__control case-gallery__control--previous" type="button" data-gallery-previous aria-label="Show previous screenshot">←</button><button class="case-gallery__control case-gallery__control--next" type="button" data-gallery-next aria-label="Show next screenshot">→</button></div>
-      <div class="case-gallery__thumbs" role="tablist" aria-label="Choose a screenshot">${project.gallery.map((image, index) => `<button type="button" role="tab" aria-label="Show screenshot ${index + 1}: ${image.caption}" aria-selected="${index === 0}" data-gallery-thumb="${index}"><img src="${image.src}" alt="" width="192" height="108" loading="lazy" /></button>`).join('')}</div>
+  <section class="case-gallery" data-gallery tabindex="0" aria-roledescription="carousel" aria-label="${project.name} screenshot gallery">
+    <div class="case-gallery__stage case-gallery__stage--${projectKey}">
+      <button class="case-gallery__image-button" type="button" data-enlarge aria-label="Enlarge current image"><img data-gallery-image src="${project.gallery[0].src}" alt="${project.gallery[0].alt}" width="1920" height="1080" fetchpriority="high" /></button>
     </div>
+    <div class="case-gallery__bar">
+      <p aria-live="polite"><span data-gallery-caption>${project.gallery[0].caption}</span> <span class="case-gallery__counter" data-gallery-counter>1 / ${project.gallery.length}</span></p>
+      <div class="case-gallery__controls"><button class="icon-button" type="button" data-gallery-previous aria-label="Show previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button><button class="icon-button" type="button" data-gallery-next aria-label="Show next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button></div>
+    </div>
+    <div class="case-gallery__thumbs" role="group" aria-label="Choose a screenshot">${project.gallery.map((image, index) => `<button type="button" aria-label="Show screenshot ${index + 1}: ${image.caption}" aria-current="${index === 0}" data-gallery-thumb="${index}"><img src="${small(image.src)}" alt="" width="192" height="108" loading="lazy" /></button>`).join('')}</div>
   </section>` : `
-  <section class="case-section case-section--gallery" aria-labelledby="workflow-title"><div class="case-section__heading"><div><p class="eyebrow">Implementation flow</p><h2 id="workflow-title">No product gallery is fabricated.</h2></div><p>No verified RAG UI capture is available in this portfolio checkout. This implementation flow is intentionally labelled as a text representation, not a screenshot.</p></div><div class="case-flow" role="img" aria-label="Synthetic PDF or TXT document, retrieved evidence, then grounded answer or abstention"><span>Synthetic PDF / TXT</span><i aria-hidden="true">→</i><span>Retrieved evidence</span><i aria-hidden="true">→</i><span>Grounded answer<br />or abstention</span></div></section>`;
+  <section class="case-flow-section" aria-labelledby="workflow-title">
+    <h2 id="workflow-title">How an answer is built</h2>
+    <ol class="case-flow"><li><strong>Synthetic document</strong><span>PDF or TXT</span></li><li><strong>Retrieved evidence</strong><span>Source and quote, open to inspection</span></li><li><strong>Grounded answer</strong><span>Or an abstention when support is missing</span></li></ol>
+  </section>`;
 
 main.innerHTML = `
   <article class="case-study shell">
-    <a class="case-back" href="/#work">← Back to selected work</a>
-    <header class="case-hero"><div><p class="eyebrow">${project.number} · ${project.eyebrow}</p><h1>${project.name}</h1><p class="case-hero__lede">${project.overview}</p><div class="case-hero__actions">${project.links.map(externalLink).join('')}</div></div><aside class="case-status"><span class="status ${projectKey === 'chit' ? 'status--caution' : projectKey === 'fwms' || projectKey === 'finora' ? 'status--live' : ''}">${project.status}</span><p>${project.audience}</p></aside></header>
+    <header class="case-hero">
+      <div><p class="status ${statusClass}">${project.status}</p><h1>${project.name}</h1></div>
+      <div class="case-hero__intro"><p>${project.overview}</p><div class="case-hero__actions">${project.links.map(externalLink).join('')}</div></div>
+    </header>
     ${galleryMarkup}
-    <section class="case-section case-details" aria-label="Case study details"><div class="case-details__primary"><div><p class="eyebrow">Implemented workflow</p><h2>What is documented.</h2>${list(project.features)}</div><div><p class="eyebrow">Technical stack</p><div class="tag-list case-tags">${project.stack.map((item) => `<span>${item}</span>`).join('')}</div></div></div><div class="case-details__secondary"><section><p class="eyebrow">Architecture</p><p>${project.architecture}</p>${project.diagram ? `<img class="case-diagram" src="${project.diagram.src}" alt="${project.diagram.alt}" />` : ''}</section><section><p class="eyebrow">Engineering decisions</p>${list(project.decisions)}</section></div></section>
-    <section class="case-section case-evidence" aria-label="Testing and limitations"><div><p class="eyebrow">Testing & evaluation evidence</p><p>${project.testing}</p></div><div><p class="eyebrow">Honest scope</p><p>${project.limits}</p></div></section>
-    <nav class="case-pagination" aria-label="Browse case studies"><a href="/case-study.html?project=${previous}">← ${studies[previous].name}</a><a href="/case-study.html?project=${next}">${studies[next].name} →</a></nav>
+    <div class="case-details">
+      <section><h2>What it does</h2>${list(project.features)}</section>
+      <section><h2>Who it is for</h2><p>${project.audience}</p><h3>Built with</h3><ul class="tag-list" aria-label="Built with">${project.stack.map((item) => `<li>${item}</li>`).join('')}</ul></section>
+      <section><h2>Architecture</h2><p>${project.architecture}</p></section>
+      <section><h2>Engineering decisions</h2>${list(project.decisions)}</section>
+    </div>
+    <div class="case-evidence">
+      <section><h2>Testing</h2><p>${project.testing}</p></section>
+      <section><h2>Scope and limits</h2><p>${project.limits}</p></section>
+    </div>
+    <nav class="case-pagination" aria-label="Browse case studies"><a href="/case-study.html?project=${previous}"><span>Previous project</span>${studies[previous].name}</a><a href="/case-study.html?project=${next}"><span>Next project</span>${studies[next].name}</a></nav>
   </article>`;
 
 document.title = `${project.name} case study — Nithish Kumar V`;
@@ -129,6 +141,16 @@ const gallery = document.querySelector('[data-gallery]');
 const lightbox = document.querySelector('[data-lightbox]');
 let activeImage = 0;
 let touchStartX = null;
+let swiped = false;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function showInLightbox() {
+  const image = project.gallery[activeImage];
+  const target = lightbox.querySelector('[data-lightbox-image]');
+  target.src = image.src;
+  target.alt = image.alt;
+  lightbox.querySelector('[data-lightbox-caption]').textContent = image.caption;
+}
 
 function updateGallery(nextIndex, shouldFocus = false) {
   if (!gallery || !project.gallery.length) return;
@@ -137,12 +159,13 @@ function updateGallery(nextIndex, shouldFocus = false) {
   const stageImage = gallery.querySelector('[data-gallery-image]');
   stageImage.src = image.src;
   stageImage.alt = image.alt;
+  stageImage.animate?.([{ opacity: 0.35 }, { opacity: 1 }], { duration: reducedMotion.matches ? 0 : 260, easing: 'ease-out' });
+  if (lightbox.open) showInLightbox();
   gallery.querySelector('[data-gallery-caption]').textContent = image.caption;
   gallery.querySelector('[data-gallery-counter]').textContent = `${activeImage + 1} / ${project.gallery.length}`;
   gallery.querySelectorAll('[data-gallery-thumb]').forEach((thumb, index) => {
     const selected = index === activeImage;
-    thumb.setAttribute('aria-selected', String(selected));
-    thumb.tabIndex = selected ? 0 : -1;
+    thumb.setAttribute('aria-current', String(selected));
     if (selected && shouldFocus) thumb.focus();
   });
 }
@@ -154,19 +177,21 @@ gallery?.addEventListener('keydown', (event) => {
   if (event.key === 'ArrowLeft') { event.preventDefault(); updateGallery(activeImage - 1); }
   if (event.key === 'ArrowRight') { event.preventDefault(); updateGallery(activeImage + 1); }
 });
-gallery?.addEventListener('pointerdown', (event) => { touchStartX = event.clientX; });
+gallery?.addEventListener('pointerdown', (event) => { touchStartX = event.clientX; swiped = false; });
 gallery?.addEventListener('pointerup', (event) => {
   if (touchStartX === null) return;
   const distance = event.clientX - touchStartX;
-  if (Math.abs(distance) > 42) updateGallery(activeImage + (distance < 0 ? 1 : -1));
+  if (Math.abs(distance) > 42) {
+    swiped = true;
+    updateGallery(activeImage + (distance < 0 ? 1 : -1));
+  }
   touchStartX = null;
 });
 
 gallery?.querySelector('[data-enlarge]')?.addEventListener('click', () => {
-  const image = project.gallery[activeImage];
-  lightbox.querySelector('[data-lightbox-image]').src = image.src;
-  lightbox.querySelector('[data-lightbox-image]').alt = image.alt;
-  lightbox.querySelector('[data-lightbox-caption]').textContent = image.caption;
+  // A swipe that ends on the image also fires a click; only a real click enlarges it.
+  if (swiped) { swiped = false; return; }
+  showInLightbox();
   lightbox.showModal();
 });
 lightbox?.querySelector('[data-close-lightbox]')?.addEventListener('click', () => lightbox.close());

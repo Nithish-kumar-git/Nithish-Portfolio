@@ -4,21 +4,21 @@ A static portfolio focused on AI application development and Python/backend engi
 
 ## Interface refresh
 
-The current interface is a light-first, editorial portfolio with warm-neutral
-surfaces, restrained champagne-bronze accents and selective frosted navigation. It retains
-the static Vite architecture while adding responsive navigation, keyboard-safe
-project dialogs, a visible focus treatment, reduced-motion support and stable
-image dimensions.
+The interface uses a cobalt hero and contact band, a cool neutral page and a
+marigold accent, with Bricolage Grotesque headings and Manrope body text (both
+self-hosted from `public/fonts`, SIL Open Font License). It follows the system
+light or dark theme and has a toggle that remembers the visitor's choice.
 
-The live site includes a concise Education section and a user-controlled,
-scroll-snap rail for the three supporting project cards. The rail has labelled
-previous/next controls, keyboard Left/Right support and touch scrolling; it does
-not autoplay. The professional summary presents AI application development
-and Python/backend engineering as the primary focus, with Generative AI, RAG,
-SQL, data analytics and full-stack development as supporting skills. The
-education section reflects the verified record supplied for this update:
-MCA CGPA **8.97 / 10** (2026), BCA CGPA **8.20 / 10** (2024), HSC **85.86%**
-(2021) and SSC **80.40%** (2019).
+The static Vite architecture is unchanged. The page has responsive navigation
+that marks the current section, a visible focus treatment and reduced-motion
+support. Project images open into their case study with a cross-page view
+transition where the browser supports it, and as a normal link elsewhere.
+Screenshots are WebP in two sizes (960 and 1920 pixels wide).
+
+All four projects are visible without a carousel: FWMS and RAG as wide rows,
+Finora and Chit Fund Analytics side by side, and one column on phones. The
+education section reflects the verified record: MCA CGPA **8.97 / 10** (2026),
+BCA CGPA **8.20 / 10** (2024), HSC **85.86%** (2021) and SSC **80.40%** (2019).
 
 The bundled resume at `public/Nithish_Kumar_V_Resume.pdf` reflects the verified
 MCA and BCA grades, 2026 MCA graduation, and current AI application development
@@ -36,7 +36,7 @@ The work section uses genuine project imagery where it is available:
 Project links are intentionally explicit: live applications are labelled as
 such, repository links are labelled **Source**, and the RAG project has only a
 source link. Claims and release limitations are maintained in the project cards
-and dialogs rather than being implied by visual polish.
+and case studies rather than being implied by visual polish.
 
 ## Detailed case studies
 
