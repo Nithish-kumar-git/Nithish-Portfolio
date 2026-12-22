@@ -1,17 +1,22 @@
 # Case-study asset and evidence audit
 
-Audit date: 23 October 2026. This record was prepared before the case-study
-implementation so the portfolio can distinguish documented functionality from
-unverified claims.
+Images last captured: 22 December 2026. The project notes further down date from
+23 October 2026.
 
 ## Asset inventory
 
-| Project | Available genuine visual material | Dimensions / purpose | Portfolio use |
+Every image is a capture of the project's own code at the commit shown, running
+locally. No production system or real record was opened to make them. Files are in
+`public/images/`, each with a 960-pixel `-960` copy.
+
+| Project | Source commit | Images | Data shown |
 | --- | --- | --- | --- |
-| Faculty Workload Management System | `public/images/dashboard.webp`, `workload.webp`, `preferences.webp`, `login.webp` | Each is 1920 x 1080; the matching source repository also records the same four screenshots in `docs/screenshots/`. | Four-image gallery. The older `src/assets/fwms-diagram.svg` was inspected but is not published: it does not render reliably as an image and contains historical implementation labels that are not re-verified here. |
-| Finora | `public/images/fft-dashboard.webp`, `fft-expenses.webp`, `fft-auth.webp`, `fft-chatbot.webp`, `fft-milestones.webp`, `fft-report.webp` | Each is 1920 x 1080. The Family Finance Tracker repository documents matching synthetic-demo captures. | Six-image gallery, labelled as synthetic/demo data where relevant. |
-| Chit Fund Analytics | `public/images/chit-sc-dashboard.webp`, `chit-sc-detail.webp`, `chit-sc-rounds.webp` | Each is 1920 x 1080. The dashboard capture visually matches the Chit Fund Analytics application. | Three-image gallery. Earlier `*-mockup.jpg` assets are deliberately not used. |
-| Evidence-Grounded RAG | No verified product UI capture or diagram is bundled in the portfolio or the accessible local RAG repository. | The local repository documents a supervised, synthetic-document workflow only. | No image gallery is fabricated. The case study uses an explicitly labelled implementation-flow treatment and names the missing gallery evidence. |
+| FWMS | `65e5f88` | `fwms-preferences`, `fwms-allocation`, `fwms-reports`, `fwms-dashboard` | Local PostgreSQL. All staff names, codes and emails were replaced with invented ones (tree and plant surnames, `DEMO01` codes) before capture. Allocations come from running the real engine. The demo-mode banner was dismissed with its own close button. |
+| Finora | `7d4a0b9` | `finora-dashboard`, `finora-expenses`, `finora-budgets`, `finora-assets`, `finora-goals`, `finora-report` | The app's built-in synthetic household. |
+| Chit Fund Analytics | `43c10ac` | `chit-dashboard`, `chit-summary`, `chit-rounds`, `chit-verification` | Three invented chits served by a local stand-in for Supabase. Amounts follow the app's own formula. |
+| Evidence-Grounded RAG | `99ae558` | `rag-answer`, `rag-abstention` | The repository's synthetic fixtures and offline test provider. Not live Gemini output. |
+| Home Budget | `c145c55` | `budget-overview`, `budget-history`, `budget-tools` | Invented entries in local storage. |
+| UPI Transaction Flow | `7aa5211` | `upi-sequence` | The Mermaid diagram from the study's README, rendered in the site's colours. |
 
 ## Evidence-backed project details
 
@@ -19,7 +24,7 @@ unverified claims.
   FastAPI backend and PostgreSQL persistence. The portfolio’s public link is the
   separate synthetic-data recruiter demo, not the institutional deployment.
   The project documentation records role-based workflow, preference collection,
-  workload allocation and CSV export; the public case study does not assert
+  workload allocation and Excel export; the public case study does not assert
   institutional adoption or production readiness.
 - **Finora:** the local source documents a React/Vite application with Zustand,
   FastAPI, SQLAlchemy/PostgreSQL, Gemini and a public synthetic household
@@ -50,8 +55,8 @@ historical portfolio claims for other certificates are not restored.
    shareable case-study URLs.
 2. Use only the inventory above; use `object-fit: contain` in the detailed
    gallery so the genuine 16:9 captures are not cropped.
-3. Give each gallery explicit captions, thumbnail navigation, keyboard controls,
-   touch-friendly targets and an accessible lightbox. RAG receives equivalent
-   navigable detail content, but no invented gallery.
+3. Give each gallery explicit captions, a note on where its data came from,
+   thumbnail navigation, keyboard controls, touch-friendly targets and an
+   accessible lightbox.
 4. Record availability gaps rather than filling them with stock or generated
    imagery.

@@ -1,10 +1,10 @@
 import './styles.css';
 import './theme.js';
+import { revealOnScroll } from './reveal.js';
 
 const header = document.querySelector('[data-header]');
 const menuToggle = document.querySelector('[data-menu-toggle]');
 const mobileMenu = document.querySelector('[data-mobile-menu]');
-const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 /* Mobile menu */
 function setMenu(open, returnFocus = true) {
@@ -43,6 +43,23 @@ if (header && hero) {
 const navLinks = [...document.querySelectorAll('[data-nav-links] a')];
 const sections = navLinks.map((link) => document.querySelector(link.hash)).filter(Boolean);
 const visibleSections = new Set();
+/* One marker glides between links instead of each link drawing its own. */
+const navList = document.querySelector('[data-nav-links]');
+const marker = document.querySelector('[data-nav-marker]');
+function moveMarker(link = navLinks.find((item) => item.hasAttribute('aria-current'))) {
+  marker.classList.toggle('is-visible', Boolean(link));
+  if (!link) return;
+  marker.style.setProperty('--x', `${link.offsetLeft}px`);
+  marker.style.setProperty('--w', `${link.offsetWidth}px`);
+}
+navLinks.forEach((link) => {
+  link.addEventListener('pointerenter', () => moveMarker(link));
+  link.addEventListener('focus', () => moveMarker(link));
+});
+navList.addEventListener('pointerleave', () => moveMarker());
+navList.addEventListener('focusout', () => moveMarker());
+window.addEventListener('resize', () => moveMarker());
+
 const sectionObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) visibleSections.add(entry.target);
@@ -53,23 +70,11 @@ const sectionObserver = new IntersectionObserver((entries) => {
     if (current && link.hash === `#${current.id}`) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   });
+  moveMarker();
 }, { rootMargin: '-40% 0px -55%' });
 sections.forEach((section) => sectionObserver.observe(section));
 
-/* Project media settles into place on first view. Text is never hidden. */
-const revealed = document.querySelectorAll('.reveal');
-if (motionQuery.matches) {
-  revealed.forEach((element) => element.classList.add('is-visible'));
-} else {
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      revealObserver.unobserve(entry.target);
-    });
-  }, { threshold: 0.2 });
-  revealed.forEach((element) => revealObserver.observe(element));
-}
+revealOnScroll('.section-heading, .project, .about-grid > div, .about-grid .facts > div, .skills > div, .research-card, .records-title, .records li, .contact__copy, .contact__actions');
 
 /* Name the clicked project's image so browsers that support cross-page
    view transitions morph it into the case-study gallery. */
@@ -88,6 +93,8 @@ copyButton?.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(copyButton.dataset.email);
     copyStatus.textContent = 'Email copied.';
+    copyButton.classList.add('is-copied');
+    window.setTimeout(() => copyButton.classList.remove('is-copied'), 1800);
   } catch {
     copyStatus.textContent = 'Copy is unavailable here. Select the address above instead.';
   }

@@ -17,8 +17,20 @@ toggle?.addEventListener('click', () => {
     root.dataset.theme = nextTheme;
     syncToggle();
   };
-  if (document.startViewTransition && !reducedMotion.matches) document.startViewTransition(apply);
-  else apply();
+  if (document.startViewTransition && !reducedMotion.matches) {
+    // The new theme opens as a circle from the button.
+    const { left, top, width, height } = toggle.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add('theme-change');
+    const transition = document.startViewTransition(apply);
+    transition.ready.then(() => root.animate(
+      { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      { duration: 550, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' },
+    )).catch(() => {});
+    transition.finished.finally(() => root.classList.remove('theme-change'));
+  } else apply();
   try {
     localStorage.setItem('theme', nextTheme);
   } catch {
