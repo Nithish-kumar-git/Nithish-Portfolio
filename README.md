@@ -21,11 +21,13 @@ The education section reflects the verified record: MCA CGPA **8.97 / 10**
 
 ## Projects and case studies
 
-Six projects are listed on the homepage. Each has a page at
-`/case-study.html?project=` followed by `fwms`, `finora`, `chit`, `rag`,
-`budget` or `upi`. Their text and galleries live in `src/case-study.js`.
+The homepage shows four main projects and two smaller ones. Each has its own page
+at `/work/<project>/`: `finora`, `fwms`, `rag`, `chit`, `budget` or `upi`. The text
+and galleries live in `src/studies.js`, `src/case-template.js` turns them into HTML,
+and `vite.config.js` writes one static page per project at build time, with its own
+title and link-preview image. Older `/case-study.html?project=` links redirect.
 
-Every screenshot was captured on 22 December 2026 from the current code of each
+Every screenshot was captured on 24 December 2026 (UPI: 22 December) from the current code of each
 project, running locally with fictional or synthetic data. How each one was made
 is recorded in `docs/CASE_STUDY_AUDIT.md`. **Never publish a capture that shows
 real people or real financial records**; both the institutional FWMS and the

@@ -1,8 +1,20 @@
 # Portfolio website — maintenance handoff
 
-Updated 22 December 2026 (Asia/Calcutta). This handoff governs factual content and safe resumption of the static portfolio.
+Updated 24 December 2026 (Asia/Calcutta). This handoff governs factual content and safe resumption of the static portfolio.
 
-## Second design round — 22 December 2026
+## Third design round — 24 December 2026
+
+- Screenshots were too small to read. They are now closer captures, and phones get
+  each app's own phone layout.
+- Finora leads, because it is the AI project with an instant live demo. Home Budget
+  and UPI moved to a smaller section. Each main project states one key decision.
+- Case studies are static pages at `/work/<project>/` with their own titles, link
+  previews and a sitemap. `public/case-study.html` redirects older links.
+- Facts refreshed: the Finora assistant and its 191 frontend and 101 backend tests
+  (24 December), and FWMS Final Approval (PR #5). The claim that FWMS reviewers can
+  freeze an allocation was removed, because that button does not lock anything.
+
+## Second design round — 22 December 2026 (released, PR #3, `30af534`)
 
 - One font (Mona Sans), a deeper blue palette with marigold for the main action,
   and motion through `src/reveal.js`, CSS scroll timelines and view transitions.

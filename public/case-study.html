@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Case studies — Nithish Kumar V</title>
+    <!-- Case studies moved to /work/<project>/ in December 2026. Older shared links still arrive here. -->
+    <script>
+      const project = new URLSearchParams(location.search).get('project');
+      location.replace(['finora', 'fwms', 'rag', 'chit', 'budget', 'upi'].includes(project) ? `/work/${project}/` : '/#work');
+    </script>
+  </head>
+  <body><p>The case studies have moved. <a href="/#work">See all projects</a></p></body>
+</html>

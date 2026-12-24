@@ -1,18 +1,20 @@
 # Case-study asset and evidence audit
 
-Images last captured: 22 December 2026. The project notes further down date from
+Images last captured: 24 December 2026 (the UPI diagram on 22 December). The project notes further down date from
 23 October 2026.
 
 ## Asset inventory
 
 Every image is a capture of the project's own code at the commit shown, running
 locally. No production system or real record was opened to make them. Files are in
-`public/images/`, each with a 960-pixel `-960` copy.
+`public/images/`, each with a 960-pixel `-960` copy. `-phone` files are the same
+screen in the app's own phone layout, `-card` files are closer crops for the
+homepage, and `og-` files are link previews made from them.
 
 | Project | Source commit | Images | Data shown |
 | --- | --- | --- | --- |
-| FWMS | `65e5f88` | `fwms-preferences`, `fwms-allocation`, `fwms-reports`, `fwms-dashboard` | Local PostgreSQL. All staff names, codes and emails were replaced with invented ones (tree and plant surnames, `DEMO01` codes) before capture. Allocations come from running the real engine. The demo-mode banner was dismissed with its own close button. |
-| Finora | `7d4a0b9` | `finora-dashboard`, `finora-expenses`, `finora-budgets`, `finora-assets`, `finora-goals`, `finora-report` | The app's built-in synthetic household. |
+| FWMS | `fed73ba` | `fwms-preferences`, `fwms-allocation`, `fwms-reports`, `fwms-approval`, `fwms-dashboard` | Local PostgreSQL. All staff names, codes and emails were replaced with invented ones (tree and plant surnames, `DEMO01` codes) before capture. Allocations come from running the real engine. The demo-mode banner was dismissed with its own close button. |
+| Finora | `566a0da` | `finora-dashboard`, `finora-assistant`, `finora-assistant-panel`, `finora-expenses`, `finora-budgets`, `finora-assets`, `finora-goals`, `finora-report` | The app's built-in synthetic household. The assistant is shown before any question is asked, so no answer is staged. |
 | Chit Fund Analytics | `43c10ac` | `chit-dashboard`, `chit-summary`, `chit-rounds`, `chit-verification` | Three invented chits served by a local stand-in for Supabase. Amounts follow the app's own formula. |
 | Evidence-Grounded RAG | `99ae558` | `rag-answer`, `rag-abstention` | The repository's synthetic fixtures and offline test provider. Not live Gemini output. |
 | Home Budget | `c145c55` | `budget-overview`, `budget-history`, `budget-tools` | Invented entries in local storage. |
@@ -53,8 +55,9 @@ historical portfolio claims for other certificates are not restored.
 
 1. Keep the homepage project cards concise and link their notes to direct,
    shareable case-study URLs.
-2. Use only the inventory above; use `object-fit: contain` in the detailed
-   gallery so the genuine 16:9 captures are not cropped.
+2. Use only the inventory above; show them uncropped in the detailed
+   desktop gallery at the captures' own 16:10 shape. On phones the stage shows the
+   top of the phone capture, and enlarging it shows the whole capture.
 3. Give each gallery explicit captions, a note on where its data came from,
    thumbnail navigation, keyboard controls, touch-friendly targets and an
    accessible lightbox.
