@@ -12,7 +12,11 @@ Updated 24 December 2026 (Asia/Calcutta). This handoff governs factual content a
   previews and a sitemap. `public/case-study.html` redirects older links.
 - New colours: cobalt hero with a pink portrait panel, and a ground colour per
   project that the page blends between while scrolling. Marigold is gone.
-- `nithish-cutout.webp` is `nithish.jpg` with only the white backdrop removed.
+- `nithish-cutout.webp` is the owner's passport photo at twice its original 413 x 531
+  size, with the white backdrop removed. The face is unaltered: scaled back down, it
+  matches the original file. A larger original would still be sharper.
+- The full stop in the headline opens "The decisions behind this page"
+  (`src/secret.js`). Typing "why" does the same.
 - Facts refreshed: the Finora assistant and its 191 frontend and 101 backend tests
   (24 December), and FWMS Final Approval (PR #5). The claim that FWMS reviewers can
   freeze an allocation was removed, because that button does not lock anything.

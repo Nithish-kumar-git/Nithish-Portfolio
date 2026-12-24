@@ -1,5 +1,6 @@
 import './styles.css';
 import './theme.js';
+import './secret.js';
 import { revealOnScroll } from './reveal.js';
 
 const header = document.querySelector('[data-header]');
