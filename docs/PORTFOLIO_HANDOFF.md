@@ -10,8 +10,8 @@ Updated 24 December 2026 (Asia/Calcutta). This handoff governs factual content a
   and UPI moved to a smaller section. Each main project states one key decision.
 - Case studies are static pages at `/work/<project>/` with their own titles, link
   previews and a sitemap. `public/case-study.html` redirects older links.
-- New colours: cobalt hero with a pink portrait panel, and a ground colour per
-  project that the page blends between while scrolling. Marigold is gone.
+- The cobalt and pink palette was live for a few hours and replaced the same day at
+  the owner's request with navy, ecru and grey, serif headings and thinner lines.
 - `nithish-cutout.webp` is the owner's passport photo at twice its original 413 x 531
   size, with the white backdrop removed. The face is unaltered: scaled back down, it
   matches the original file. A larger original would still be sharper.
