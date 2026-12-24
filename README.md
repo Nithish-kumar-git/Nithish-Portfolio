@@ -4,17 +4,15 @@ A static portfolio focused on AI application development and Python/backend engi
 
 ## Interface
 
-- **Type:** Mona Sans throughout, one self-hosted variable font (SIL Open Font
-  License). Headings use its wider cut and body text its normal width.
-- **Colour:** a pale studio-grey opening, near-black type and one deep teal, used behind
-  the portrait and for the contact band. Each project has a deep stage colour behind its
-  screenshots, which also opens its case study, and a pale ground around it. Both are
-  set with `data-tone`. All colours are tokens at the top of `src/styles.css`. Light and
-  dark themes follow the system, and the toggle remembers the visitor's choice.
+- **Type:** Newsreader for headings and Mona Sans for text, both self-hosted variable
+  fonts (SIL Open Font License, included in `public/fonts/`).
+- **Colour:** ecru pages, navy type and buttons, and pale grey, blue-grey or ecru panels
+  behind the screenshots. Case studies and the contact block open on navy. All colours
+  are tokens at the top of `src/styles.css`. Light and dark themes follow the system,
+  and the toggle remembers the visitor's choice.
 - **Motion:** `src/reveal.js` raises content into place as it is scrolled to.
   Only content that starts below the fold is ever hidden, and never without
-  JavaScript or with reduced motion. `src/main.js` blends the page colour from one
-  project to the next; without it each project is a solid band. Scroll-linked effects and page-to-page
+  JavaScript or with reduced motion. Scroll-linked effects and page-to-page
   transitions are progressive: older browsers simply show the page.
 
 The education section reflects the verified record: MCA CGPA **8.97 / 10**

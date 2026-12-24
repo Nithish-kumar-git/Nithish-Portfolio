@@ -5,8 +5,6 @@ import { studies } from './src/studies.js';
 import { renderStudy, studyKeys, studyUrl } from './src/case-template.js';
 
 const site = 'https://nithish-portfolio-seven.vercel.app';
-// Browser toolbar colour. Same values as the light [data-tone] grounds in styles.css.
-const tones = { finora: '#0b3d47', fwms: '#1f3654', rag: '#27463a', chit: '#4a5a66', budget: '#15545f', upi: '#3b3a5c' };
 const template = resolve(import.meta.dirname, 'case-template.html');
 
 function fillTemplate(html, key) {
@@ -14,7 +12,6 @@ function fillTemplate(html, key) {
   const values = {
     title: `${name} case study — Nithish Kumar V`,
     key,
-    tone: tones[key],
     name,
     description: summary,
     url: site + studyUrl(key),
