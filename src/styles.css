@@ -124,13 +124,13 @@ a:hover .arrow{transform:translateX(5px)}
 .hero{overflow:clip;background:var(--field);color:#fff}
 .hero__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(32px,5vw,72px);padding-top:72px}
 .hero__copy{padding-block:clamp(44px,5.4vw,76px) clamp(30px,3vw,40px)}
-.hero h1{font-size:clamp(2.35rem,6vw,5rem);font-stretch:118%;font-weight:750;line-height:1}
+.hero h1{font-size:clamp(2.35rem,5.5vw,5rem);font-stretch:118%;font-weight:750;line-height:1}
 .line{display:block;overflow:clip;overflow-clip-margin:.12em;padding-bottom:.12em;margin-bottom:-.12em;white-space:nowrap}
 .line>span{display:block}
 .hero__lede{max-width:50ch;margin-top:24px;color:var(--field-text);font-size:1.15rem}
 .hero__lede strong{display:block;color:#fff;font-size:1.3rem;line-height:1.45}
 .hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.portrait{display:grid;align-items:end;overflow:clip;background:var(--field-panel)}
+.portrait{display:grid;align-items:end;overflow:clip;background:radial-gradient(90% 62% at 50% 52%,#ffcfdc,var(--field-panel) 78%)}
 .portrait img{width:100%;aspect-ratio:413/500;object-fit:cover;object-position:top}
 .hero__facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:clamp(20px,4vw,48px);position:relative;padding-top:20px;margin-top:clamp(32px,4vw,52px)}
 .hero__facts::before{content:'';position:absolute;inset:0 0 auto;height:1px;background:var(--field-line);transform-origin:left}
@@ -154,6 +154,32 @@ a:hover .arrow{transform:translateX(5px)}
 @keyframes draw{from{transform:scaleX(0)}}
 @keyframes unveil{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
 @keyframes settle{from{scale:1.14}}
+
+/* The full stop in the headline, and what it opens (src/secret.js) */
+.dot{position:relative;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:var(--field-panel);cursor:pointer}
+.dot::after{content:'';position:absolute;inset:0 -.32em 0 -.16em}
+.secret{width:min(100% - 24px,760px);max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:var(--radius);background:#ffb9cc;color:#0e1118;overflow:auto;overscroll-behavior:contain}
+.secret::backdrop{background:rgb(8 12 24/.6)}
+.secret__inner{padding:clamp(24px,5vw,48px)}
+.secret h2{max-width:14ch;font-size:clamp(1.9rem,5vw,3rem)}
+.secret dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,4vw,44px);margin-block:clamp(24px,4vw,36px)}
+.secret dt{font-weight:700;line-height:1.35}
+.secret dd{margin-top:6px;font-size:1rem;line-height:1.55}
+.secret .button{background:#0e1118;border-color:#0e1118;color:#fff}
+.secret :focus-visible{outline-color:#0e1118}
+@media (max-width:560px){.secret dl{grid-template-columns:1fr;gap:18px}}
+@media (prefers-reduced-motion:no-preference){
+  .dot{display:inline-block;transition:translate .3s var(--ease)}
+  .dot:hover{translate:0 -.12em}
+  .secret.is-open{animation:from-dot .65s var(--ease) backwards}
+  .secret.is-open::backdrop{animation:fade-in .4s both}
+  .secret.is-open dl>div{animation:rise .6s calc(.16s + var(--i,0)*.06s) var(--ease) both}
+  .secret dl>div:nth-child(2){--i:1}
+  .secret dl>div:nth-child(3){--i:2}
+  .secret dl>div:nth-child(4){--i:3}
+}
+@keyframes from-dot{from{clip-path:circle(6px at var(--from,50% 50%))}to{clip-path:circle(150% at var(--from,50% 50%))}}
+@keyframes fade-in{from{opacity:0}}
 
 /* Sections */
 .section{padding-block:var(--space)}
@@ -272,6 +298,7 @@ a:hover .arrow{transform:translateX(5px)}
 .theme-change::view-transition-old(root),.theme-change::view-transition-new(root){animation:none;mix-blend-mode:normal}
 
 @media (max-width:1000px){
+  .hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,310px);gap:36px}
   .project--main:not(.project--featured){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
   .project--main.project--flip{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
   .project--main:not(.project--featured) .project__media img{aspect-ratio:1;object-fit:cover;object-position:left top}
@@ -298,7 +325,8 @@ a:hover .arrow{transform:translateX(5px)}
   .hero__grid{grid-template-columns:1fr;gap:0;padding-top:64px}
   .hero__copy{padding-block:36px 32px}
   .portrait{margin-inline:calc(-1*var(--gutter));justify-items:center}
-  .portrait img{aspect-ratio:413/440;object-position:50% 35%}
+  .portrait{padding-top:20px}
+  .portrait img{aspect-ratio:413/440}
   .hero__lede{margin-top:18px;font-size:1.0625rem}
   .hero__lede strong{font-size:1.15rem}
   .hero__actions{margin-top:24px}

@@ -70,7 +70,7 @@
       <section class="hero" id="top">
         <div class="shell hero__grid">
           <div class="hero__copy">
-            <h1><span class="line"><span>Systems for</span></span> <span class="line"><span>the decisions</span></span> <span class="line"><span>behind the work.</span></span></h1>
+            <h1><span class="line"><span>Systems for</span></span> <span class="line"><span>the decisions</span></span> <span class="line"><span>behind the work<span data-secret-dot>.</span></span></span></h1>
             <p class="hero__lede"><strong>I’m Nithish, an AI application developer in Chennai.</strong> I build AI-enabled applications, REST APIs and data-focused software, mostly in Python.</p>
             <div class="hero__actions"><a class="button button--sun" href="#work">See my work<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a><a class="button button--field" href="/Nithish_Kumar_V_Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="button button--field" href="mailto:its.nithishnk@gmail.com">Email me</a></div>
             <dl class="hero__facts">
@@ -79,7 +79,7 @@
               <div><dt>Chennai</dt><dd>Remote or local roles</dd></div>
             </dl>
           </div>
-          <div class="portrait"><img src="/images/nithish-cutout.webp" alt="Portrait of Nithish Kumar V" width="413" height="531" fetchpriority="high" /></div>
+          <div class="portrait"><img src="/images/nithish-cutout.webp" alt="Portrait of Nithish Kumar V" width="826" height="1062" fetchpriority="high" /></div>
         </div>
       </section>
 
@@ -226,5 +226,17 @@
     </main>
     <footer class="footer footer--field"><div class="shell"><a class="brand" href="#top">Nithish Kumar V</a><span>© 2026</span></div></footer>
     <script type="module" src="/src/main.js"></script>
+    <dialog class="secret" data-secret aria-labelledby="secret-title">
+      <div class="secret__inner">
+        <h2 id="secret-title" tabindex="-1" autofocus>The decisions behind this page</h2>
+        <dl>
+          <div><dt>Why does the colour keep changing?</dt><dd>Each project has its own colour, so you can always tell which one you are reading about.</dd></div>
+          <div><dt>Why say what a project does not do?</dt><dd>A limit you read here is better than one you discover in the demo.</dd></div>
+          <div><dt>Why is the data made up?</dt><dd>Real records belong to real people. Every screenshot uses invented or synthetic data.</dd></div>
+          <div><dt>Why hide this behind a full stop?</dt><dd>To see who checks the small details. Thanks for looking.</dd></div>
+        </dl>
+        <button class="button button--primary" type="button" data-secret-close>Back to the work</button>
+      </div>
+    </dialog>
   </body>
 </html>
