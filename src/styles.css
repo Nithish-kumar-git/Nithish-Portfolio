@@ -325,6 +325,7 @@ a:hover .arrow{transform:translateX(5px)}
   .hero__grid{grid-template-columns:1fr;gap:0;padding-top:64px}
   .hero__copy{padding-block:36px 32px}
   .portrait{margin-inline:calc(-1*var(--gutter));justify-items:center}
+  .hero .hero__copy{animation:none}
   .portrait{padding-top:20px}
   .portrait img{aspect-ratio:413/440}
   .hero__lede{margin-top:18px;font-size:1.0625rem}
