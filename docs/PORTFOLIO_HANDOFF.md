@@ -10,6 +10,9 @@ Updated 24 December 2026 (Asia/Calcutta). This handoff governs factual content a
   and UPI moved to a smaller section. Each main project states one key decision.
 - Case studies are static pages at `/work/<project>/` with their own titles, link
   previews and a sitemap. `public/case-study.html` redirects older links.
+- New colours: cobalt hero with a pink portrait panel, and a ground colour per
+  project that the page blends between while scrolling. Marigold is gone.
+- `nithish-cutout.webp` is `nithish.jpg` with only the white backdrop removed.
 - Facts refreshed: the Finora assistant and its 191 frontend and 101 backend tests
   (24 December), and FWMS Final Approval (PR #5). The claim that FWMS reviewers can
   freeze an allocation was removed, because that button does not lock anything.

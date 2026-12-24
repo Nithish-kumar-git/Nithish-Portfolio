@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="{{description}}" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#f6f7fc" />
+    <meta name="theme-color" content="{{tone}}" />
     <link rel="canonical" href="{{url}}" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="{{url}}" />
@@ -30,9 +30,9 @@
     </script>
     <title>{{title}}</title>
   </head>
-  <body>
+  <body data-tone="{{key}}">
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header site-header--raised">
+    <header class="site-header">
       <div class="progress" aria-hidden="true"></div>
       <nav class="nav shell" aria-label="Case study navigation">
         <a class="brand" href="/">Nithish Kumar V</a>

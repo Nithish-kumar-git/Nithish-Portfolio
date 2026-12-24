@@ -6,13 +6,14 @@ A static portfolio focused on AI application development and Python/backend engi
 
 - **Type:** Mona Sans throughout, one self-hosted variable font (SIL Open Font
   License). Headings use its wider cut and body text its normal width.
-- **Colour:** deep ink blue for the hero and contact band, a clearer blue for
-  links and buttons, and marigold kept for the main action only. Each project
-  sits on a tint of its own interface colour. Light and dark themes follow the
-  system, and the toggle remembers the visitor's choice.
+- **Colour:** white or near-black pages, a cobalt hero and contact band, and one
+  pink accent behind the portrait. Each project has its own ground colour, set with
+  `data-tone` and used on both the homepage and its case study. Light and dark
+  themes follow the system, and the toggle remembers the visitor's choice.
 - **Motion:** `src/reveal.js` raises content into place as it is scrolled to.
   Only content that starts below the fold is ever hidden, and never without
-  JavaScript or with reduced motion. Scroll-linked effects and page-to-page
+  JavaScript or with reduced motion. `src/main.js` blends the page colour from one
+  project to the next; without it each project is a solid band. Scroll-linked effects and page-to-page
   transitions are progressive: older browsers simply show the page.
 
 The education section reflects the verified record: MCA CGPA **8.97 / 10**

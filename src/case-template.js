@@ -14,13 +14,13 @@ const full = ({ file }) => `/images/${file}.webp`;
 const small = ({ file }) => `/images/${file}-960.webp`;
 const phone = (image) => (image.phone ? `/images/${image.file}-phone.webp` : '');
 
-function gallery(key, { name, gallery: images, galleryNote }) {
+function gallery({ name, gallery: images, galleryNote }) {
   const [first] = images;
   const count = images.length;
   const thumb = (image, index) => `<button type="button" aria-label="Show screenshot ${index + 1}: ${image.caption}" aria-current="${index === 0}" data-gallery-thumb data-full="${full(image)}" data-phone="${phone(image)}" data-alt="${image.alt}" data-caption="${image.caption}"><img src="${small(image)}" alt="" width="192" height="120" loading="lazy" /></button>`;
   return `
   <section class="case-gallery" data-gallery tabindex="0" aria-roledescription="carousel" aria-label="${name} images">
-    <div class="case-gallery__stage tint--${key}">
+    <div class="case-gallery__stage">
       <button class="case-gallery__image-button${first.phone ? ' has-phone' : ''}" type="button" data-enlarge aria-label="Enlarge current image"><picture><source media="(max-width: 680px)" srcset="${phone(first) || full(first)}" data-gallery-source /><img data-gallery-image src="${full(first)}" alt="${first.alt}" width="${first.width ?? 1920}" height="${first.height ?? 1200}" fetchpriority="high" /></picture></button>
     </div>
     <div class="case-gallery__bar">
@@ -43,12 +43,15 @@ export function renderStudy(key) {
   const index = studyKeys.indexOf(key);
   const previous = studyKeys.at(index - 1);
   const next = studyKeys[(index + 1) % studyKeys.length];
-  return `<article class="case-study shell">
+  return `<article class="case-study case-study--${key}">
+    <div class="case-top shell">
     <header class="case-hero">
       <div><p class="status ${project.tone ? `status--${project.tone}` : ''}">${project.status}</p><h1>${project.name}</h1></div>
       <div class="case-hero__intro"><p>${project.overview}</p><div class="case-hero__actions">${project.links.map(externalLink).join('')}</div></div>
     </header>
-    ${gallery(key, project)}
+    ${gallery(project)}
+    </div>
+    <div class="case-body"><div class="shell">
     <section class="case-decisions" aria-labelledby="decisions-title">
       <h2 id="decisions-title">${project.decisionsTitle ?? 'Key decisions'}</h2>
       ${list(project.decisions)}
@@ -67,5 +70,6 @@ export function renderStudy(key) {
       <section><h2>Scope and limits</h2><p>${project.limits}</p></section>
     </div>
     <nav class="case-pagination" aria-label="Browse case studies"><a href="${studyUrl(previous)}"><span>Previous project</span>${studies[previous].name}</a><a href="${studyUrl(next)}"><span>Next project</span><b>${studies[next].name}${arrow}</b></a></nav>
+    </div></div>
   </article>`;
 }

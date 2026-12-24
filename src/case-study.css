@@ -1,13 +1,13 @@
-.case-study{padding-block:clamp(104px,9vw,128px) clamp(56px,7vw,88px)}
+.case-top{padding-block:clamp(104px,9vw,128px) clamp(44px,5vw,72px)}
+.case-body{padding-block:clamp(48px,6vw,80px) clamp(56px,7vw,88px);background:var(--page);--muted:light-dark(#4b5160,#b0b6c4);--line:light-dark(#dcdfe6,#2f3441);--tint:light-dark(#eef0f4,#1c202b)}
 .case-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,6vw,80px);align-items:start}
 .case-hero h1{margin-top:14px;font-size:clamp(2.1rem,4.4vw,3.6rem)}
 .case-hero__intro>p{color:var(--muted);font-size:1.1rem}
 .case-hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 
 .case-gallery{margin-top:clamp(36px,5vw,60px);touch-action:pan-y}
-.case-gallery__stage{padding:clamp(12px,3.4vw,44px);border-radius:var(--radius)}
-.tint--upi .case-gallery__image-button{background:#fff}
-.tint--upi .case-gallery__image-button img{aspect-ratio:1920/1330}
+.case-study--upi .case-gallery__image-button{background:#fff}
+.case-study--upi .case-gallery__image-button img{aspect-ratio:1920/1330}
 .case-gallery__stage{overflow:clip}
 .case-gallery__image-button{display:block;width:100%;padding:0;border:0;border-radius:var(--radius-s);background:var(--surface);box-shadow:var(--shadow);cursor:zoom-in}
 .case-gallery__image-button img{width:100%;aspect-ratio:16/10;border-radius:var(--radius-s);object-fit:cover;object-position:top;view-transition-name:project-shot}
@@ -24,12 +24,12 @@
 .case-gallery__thumbs img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:scale .4s var(--ease)}
 .case-gallery__thumbs button:hover img{scale:1.06}
 
-.case-decisions,.case-flow-section{margin-top:clamp(44px,6vw,72px)}
+.case-flow-section{margin-top:clamp(44px,6vw,72px)}
 .case-decisions h2,.case-flow-section h2,.case-details h2,.case-evidence h2{font-size:clamp(1.45rem,2.2vw,1.8rem)}
 .case-decisions ul{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3vw,40px);margin-top:20px}
-.case-decisions li{padding-top:16px;border-top:3px solid var(--accent);font-weight:600;font-size:1.1rem;line-height:1.5;text-wrap:pretty}
+.case-decisions li{padding-top:16px;border-top:6px solid var(--ground);font-weight:600;font-size:1.1rem;line-height:1.5;text-wrap:pretty}
 .case-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:22px}
-.case-flow li{position:relative;padding:24px;border-radius:var(--radius-s);background:light-dark(#fbe5b8,#40341a)}
+.case-flow li{position:relative;padding:24px;border-radius:var(--radius-s);background:var(--ground)}
 .case-flow li+li::before{content:'';position:absolute;left:-26px;top:50%;width:12px;height:12px;border:solid var(--accent);border-width:2.5px 2.5px 0 0;transform:translateY(-50%) rotate(45deg)}
 .case-flow strong,.case-flow span{display:block}
 .case-flow strong{font:700 1.2rem/1.3 var(--display)}
@@ -52,7 +52,7 @@
 .case-pagination a:hover{border-color:var(--accent);color:var(--accent)}
 .case-pagination span{display:block;margin-bottom:4px;color:var(--muted);font:500 .95rem/1.4 'Mona Sans',system-ui,sans-serif}
 
-.lightbox-dialog{width:min(100% - 24px,1400px);max-width:none;max-height:94dvh;padding:0;border:0;border-radius:var(--radius-s);background:#0b1024;color:#eef1fb;opacity:0;scale:.97;transition:opacity .25s,scale .25s var(--ease),overlay .25s allow-discrete,display .25s allow-discrete}
+.lightbox-dialog{width:min(100% - 24px,1400px);max-width:none;max-height:94dvh;padding:0;border:0;border-radius:var(--radius-s);background:#0c0e14;color:#f2f4f8;opacity:0;scale:.97;transition:opacity .25s,scale .25s var(--ease),overlay .25s allow-discrete,display .25s allow-discrete}
 .lightbox-dialog[open]{opacity:1;scale:1}
 @starting-style{.lightbox-dialog[open]{opacity:0;scale:.97}}
 .lightbox-dialog::backdrop{background:rgb(8 12 24/.82)}
@@ -70,10 +70,8 @@
   .nav-links--case a:last-child{display:none}
   .nav{gap:8px}
   /* Phones get the app's own phone layout, which is readable at this size. */
-  .case-gallery__stage{padding:22px 22px 0}
-  .case-gallery__image-button{border-radius:var(--radius-s) var(--radius-s) 0 0}
+  .case-gallery__image-button{border-radius:var(--radius-s)}
   .case-gallery__image-button.has-phone img{aspect-ratio:10/12}
-  .case-gallery__image-button:not(.has-phone){margin-bottom:22px}
   .case-gallery__thumbs{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:88px;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .case-decisions ul{grid-template-columns:1fr;gap:18px}
   .case-flow{grid-template-columns:1fr}
