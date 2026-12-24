@@ -16,7 +16,7 @@ homepage, and `og-` files are link previews made from them.
 | FWMS | `fed73ba` | `fwms-preferences`, `fwms-allocation`, `fwms-reports`, `fwms-approval`, `fwms-dashboard` | Local PostgreSQL. All staff names, codes and emails were replaced with invented ones (tree and plant surnames, `DEMO01` codes) before capture. Allocations come from running the real engine. The demo-mode banner was dismissed with its own close button. |
 | Finora | `566a0da` | `finora-dashboard`, `finora-assistant`, `finora-assistant-panel`, `finora-expenses`, `finora-budgets`, `finora-assets`, `finora-goals`, `finora-report` | The app's built-in synthetic household. The assistant is shown before any question is asked, so no answer is staged. |
 | Chit Fund Analytics | `43c10ac` | `chit-dashboard`, `chit-summary`, `chit-rounds`, `chit-verification` | Three invented chits served by a local stand-in for Supabase. Amounts follow the app's own formula. |
-| Evidence-Grounded RAG | `99ae558` | `rag-answer`, `rag-abstention` | The repository's synthetic fixtures and offline test provider. Not live Gemini output. |
+| Evidence-Grounded RAG | `f3800c7` | `rag-answer`, `rag-abstention` | The hosted demo's interface and fictional sample documents. The page ran locally and replayed the answers, quotes and scores that the hosted demo returned with live Gemini on 25 December 2026. |
 | Home Budget | `c145c55` | `budget-overview`, `budget-history`, `budget-tools` | Invented entries in local storage. |
 | UPI Transaction Flow | `7aa5211` | `upi-sequence` | The Mermaid diagram from the study's README, rendered in the site's colours. |
 
@@ -37,11 +37,11 @@ homepage, and `og-` files are link previews made from them.
   authenticated review workflow for messages, expected calculations,
   discrepancies and cash-flow records. It must be described as
   review-assisted portfolio software, not authoritative financial software.
-- **Evidence-Grounded RAG:** the accessible local source supports synthetic
-  PDF/TXT documents, source/quote validation and abstention. It has no public
-  deployment. Fresh live Gemini/pgvector integration was not re-verified, so
-  the portfolio must not claim a currently live integration, evaluation score
-  or production readiness.
+- **Evidence-Grounded RAG:** public demo at
+  <https://evidence-grounded-rag-liard.vercel.app/>, checked with live Gemini and
+  pgvector on 25 December 2026: sample questions, abstention, and PDF and TXT
+  uploads. The portfolio must not claim an evaluation score or production
+  readiness.
 
 ## Certification evidence
 
