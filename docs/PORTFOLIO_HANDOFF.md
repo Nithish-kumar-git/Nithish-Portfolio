@@ -2,6 +2,11 @@
 
 Updated 24 December 2026 (Asia/Calcutta). This handoff governs factual content and safe resumption of the static portfolio.
 
+## RAG live demo — 25 December 2026
+
+- The RAG project now links to its public demo at <https://evidence-grounded-rag-liard.vercel.app/>, with new captures,
+  text and link preview. Older notes below that call it local-only are history.
+
 ## Third design round — 24 December 2026
 
 - Screenshots were too small to read. They are now closer captures, and phones get

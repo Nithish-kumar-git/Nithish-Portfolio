@@ -64,8 +64,9 @@ An authenticated personal chit-fund tracker that keeps source messages, expected
 
 ### Evidence-Grounded RAG
 
-A supervised local React/FastAPI/PostgreSQL-pgvector/Gemini demonstration for synthetic PDF/TXT documents. Its evaluator supports mocks and an explicitly authorized live mode. Citation/quote integrity does not prove semantic entailment, and there is no public deployment.
+A React/FastAPI/PostgreSQL-pgvector/Gemini demonstration that answers questions about PDF/TXT documents and quotes its source. The public demo has fictional samples, takes visitors' own files and has daily limits. Citation/quote integrity does not prove semantic entailment.
 
+- Demo: <https://evidence-grounded-rag-liard.vercel.app/>
 - Source: <https://github.com/Nithish-kumar-git/evidence-grounded-rag>
 
 ### Home Budget
