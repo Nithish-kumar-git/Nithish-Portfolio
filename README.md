@@ -6,10 +6,11 @@ A static portfolio focused on AI application development and Python/backend engi
 
 - **Type:** Mona Sans throughout, one self-hosted variable font (SIL Open Font
   License). Headings use its wider cut and body text its normal width.
-- **Colour:** white or near-black pages, a cobalt hero and contact band, and one
-  pink accent behind the portrait. Each project has its own ground colour, set with
-  `data-tone` and used on both the homepage and its case study. Light and dark
-  themes follow the system, and the toggle remembers the visitor's choice.
+- **Colour:** an evergreen hero and contact band on white or near-black pages, with a
+  neutral studio backdrop behind the portrait. Each project has its own quiet ground
+  colour, set with `data-tone` and used on both the homepage and its case study. All
+  colours are tokens at the top of `src/styles.css`. Light and dark themes follow the
+  system, and the toggle remembers the visitor's choice.
 - **Motion:** `src/reveal.js` raises content into place as it is scrolled to.
   Only content that starts below the fold is ever hidden, and never without
   JavaScript or with reduced motion. `src/main.js` blends the page colour from one

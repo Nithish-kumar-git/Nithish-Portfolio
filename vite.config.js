@@ -6,7 +6,7 @@ import { renderStudy, studyKeys, studyUrl } from './src/case-template.js';
 
 const site = 'https://nithish-portfolio-seven.vercel.app';
 // Browser toolbar colour. Same values as the light [data-tone] grounds in styles.css.
-const tones = { finora: '#b4ead0', fwms: '#c5d3ff', rag: '#ffe07a', chit: '#ffbda8', budget: '#bde8f4', upi: '#dccfff' };
+const tones = { finora: '#dcebe2', fwms: '#e0e7f3', rag: '#e3e9de', chit: '#dfe5e9', budget: '#dcebee', upi: '#e6e4f0' };
 const template = resolve(import.meta.dirname, 'case-template.html');
 
 function fillTemplate(html, key) {
