@@ -11,7 +11,7 @@ Updated 24 December 2026 (Asia/Calcutta). This handoff governs factual content a
 - Case studies are static pages at `/work/<project>/` with their own titles, link
   previews and a sitemap. `public/case-study.html` redirects older links.
 - The cobalt and pink palette was live for a few hours and replaced the same day at
-  the owner's request with evergreen, white and quiet project colours.
+  the owner's request with pale grey, deep teal and one deep stage colour per project.
 - `nithish-cutout.webp` is the owner's passport photo at twice its original 413 x 531
   size, with the white backdrop removed. The face is unaltered: scaled back down, it
   matches the original file. A larger original would still be sharper.

@@ -2,28 +2,29 @@
 
 :root{
   color-scheme:light dark;
-  --page:light-dark(#fff,#0c1110);
-  --surface:light-dark(#fff,#161d1a);
-  --tint:light-dark(#edf1ee,#1b2420);
-  --ink:light-dark(#101614,#f0f4f2);
-  --muted:light-dark(#4a5550,#afbab4);
-  --line:light-dark(#d9e0dc,#2d3833);
-  --accent:light-dark(#0f6248,#8fd9b3);
+  --page:light-dark(#fff,#0b1012);
+  --surface:light-dark(#fff,#151d20);
+  --tint:light-dark(#ecf0f1,#1a2427);
+  --ink:light-dark(#0f1517,#eff4f5);
+  --muted:light-dark(#475357,#adb9bd);
+  --line:light-dark(#d8dfe1,#2b373b);
+  --accent:light-dark(#0a6372,#7fcbd8);
   --ground:var(--page);
   /* The opening and closing blocks */
-  --field:light-dark(#0f3d30,#0c3126);
-  --field-text:#cfe1d8;
-  --field-line:rgb(255 255 255/.24);
-  --field-ink:#fff;
-  --mark:#8fd9b3;
-  --backdrop:#b7c4bb;
-  --backdrop-light:#e6ebe6;
-  --note:light-dark(#e8efea,#182620);
-  --sun:#fff;
-  --sun-ink:#101614;
+  --field:light-dark(#eaeff1,#10181b);
+  --field-text:var(--muted);
+  --field-line:light-dark(rgb(15 21 23/.18),rgb(255 255 255/.2));
+  --field-ink:var(--ink);
+  --mark:var(--accent);
+  --backdrop:#0b3d47;
+  --backdrop-light:#4c8f9b;
+  --note:light-dark(#eaeff1,#151d20);
+  --sun:light-dark(#0f1517,#fff);
+  --stage:#0b3d47;
+  --sun-ink:light-dark(#fff,#0f1517);
   --live:light-dark(#0f6a45,#74d8ab);
   --caution:light-dark(#8f3d0c,#f5b98a);
-  --shadow:0 1px 2px light-dark(rgb(12 38 30/.08),rgb(0 0 0/.4)),0 14px 32px -14px light-dark(rgb(12 38 30/.28),rgb(0 0 0/.7));
+  --shadow:0 1px 2px light-dark(rgb(8 34 40/.08),rgb(0 0 0/.4)),0 14px 32px -14px light-dark(rgb(8 34 40/.28),rgb(0 0 0/.7));
   --radius:20px;
   --radius-s:10px;
   --shell:1180px;
@@ -35,15 +36,20 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 
-/* One quiet colour per project. Text on these
+/* Two colours per project: a deep stage behind its screenshots and at the top of
+   its case study, and a pale ground for the page around it. Text on these
    grounds is ink, never the accent, so it stays readable while colours blend. */
 [data-tone]{--muted:light-dark(#343a47,#d3d8e2);--line:light-dark(rgb(14 17 24/.2),rgb(255 255 255/.22));--accent:var(--ink);--tint:light-dark(rgb(255 255 255/.6),rgb(255 255 255/.13));--live:light-dark(#0a4a30,#a5ebca);--caution:light-dark(#6b2505,#ffd2b3)}
-[data-tone=finora]{--ground:light-dark(#dcebe2,#12352a)}
-[data-tone=fwms]{--ground:light-dark(#e0e7f3,#1b2740)}
-[data-tone=rag]{--ground:light-dark(#e3e9de,#242d1f)}
-[data-tone=chit]{--ground:light-dark(#dfe5e9,#202b32)}
-[data-tone=budget]{--ground:light-dark(#dcebee,#14323a)}
-[data-tone=upi]{--ground:light-dark(#e6e4f0,#2a2640)}
+[data-tone=finora]{--ground:light-dark(#edf4f4,#0d1a1d);--stage:#0b3d47}
+[data-tone=fwms]{--ground:light-dark(#eef2f7,#10161f);--stage:#1f3654}
+[data-tone=rag]{--ground:light-dark(#eff4f0,#101813);--stage:#27463a}
+[data-tone=chit]{--ground:light-dark(#f1f2f4,#141619);--stage:#4a5a66}
+[data-tone=budget]{--ground:light-dark(#ecf4f5,#0d1a1d);--stage:#15545f}
+[data-tone=upi]{--ground:light-dark(#f1f1f6,#15141d);--stage:#3b3a5c}
+
+/* Anything on a deep colour is light on dark, whatever the theme. Listed as plain
+   values because the build resolves light-dark() tokens once, at the root. */
+.contact,.footer--field,.case-top,body:has(.case-top) .site-header{color-scheme:dark;--ink:#fff;--muted:#d3dfe2;--line:rgb(255 255 255/.26);--tint:rgb(255 255 255/.14);--surface:rgb(255 255 255/.1);--accent:#fff;--live:#a5ebca;--caution:#ffd2b3;--field-ink:#fff;--field-text:#d3dfe2;--field-line:rgb(255 255 255/.26);--sun:#fff;--sun-ink:#0f1517}
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
@@ -114,7 +120,7 @@ a:hover .arrow{transform:translateX(5px)}
 .button--sun:hover{background:color-mix(in srgb,var(--sun) 86%,var(--field))}
 .button--field{border-color:color-mix(in srgb,var(--field-ink) 50%,transparent);background:transparent;color:var(--field-ink)}
 .button--field:hover{border-color:var(--field-ink);background:color-mix(in srgb,var(--field-ink) 12%,transparent)}
-.button--primary{background:var(--accent);color:light-dark(#fff,#101614)}
+.button--primary{background:var(--accent);color:light-dark(#fff,#0f1517)}
 .button--primary:hover{background:color-mix(in srgb,var(--accent) 82%,var(--page))}
 .button--outline{border-color:var(--line);background:var(--surface)}
 .button--outline:hover{border-color:var(--accent);color:var(--accent)}
@@ -134,7 +140,7 @@ a:hover .arrow{transform:translateX(5px)}
 .hero__lede{max-width:50ch;margin-top:24px;color:var(--field-text);font-size:1.15rem}
 .hero__lede strong{display:block;color:var(--field-ink);font-size:1.3rem;line-height:1.45}
 .hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.portrait{display:grid;align-items:end;overflow:clip;background:radial-gradient(90% 62% at 50% 52%,var(--backdrop-light),var(--backdrop) 82%)}
+.portrait{display:grid;align-items:end;overflow:clip;background:radial-gradient(110% 74% at 50% 54%,var(--backdrop-light),var(--backdrop) 88%)}
 .portrait img{width:100%;aspect-ratio:413/500;object-fit:cover;object-position:top}
 .hero__facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:clamp(20px,4vw,48px);position:relative;padding-top:20px;margin-top:clamp(32px,4vw,52px)}
 .hero__facts::before{content:'';position:absolute;inset:0 0 auto;height:1px;background:var(--field-line);transform-origin:left}
@@ -163,7 +169,7 @@ a:hover .arrow{transform:translateX(5px)}
 .dot{position:relative;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:var(--mark);cursor:pointer}
 .dot::after{content:'';position:absolute;inset:0 -.32em 0 -.16em}
 .secret{width:min(100% - 24px,760px);max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:var(--radius);background:var(--surface);color:var(--ink);overflow:auto;overscroll-behavior:contain}
-.secret::backdrop{background:rgb(6 16 12/.6)}
+.secret::backdrop{background:rgb(5 16 19/.6)}
 .secret__inner{padding:clamp(24px,5vw,48px)}
 .secret h2{max-width:14ch;font-size:clamp(1.9rem,5vw,3rem)}
 .secret dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,4vw,44px);margin-block:clamp(24px,4vw,36px)}
@@ -196,9 +202,10 @@ a:hover .arrow{transform:translateX(5px)}
 .blend .project--main{background:none}
 .project--flip{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
 .project--flip .project__media{order:1}
-.project__media{position:relative;display:block}
+.project__media{position:relative;display:block;overflow:clip;border-radius:var(--radius);background:var(--stage)}
+.project--main .project__media{padding:clamp(22px,3.4vw,48px) clamp(22px,3.4vw,48px) 0}
 .project__media picture{display:block}
-.project__media img{width:100%;height:auto;border-radius:12px;background:var(--surface);box-shadow:var(--shadow);transition:translate .6s var(--ease)}
+.project__media img{width:100%;height:auto;border-radius:12px 12px 0 0;background:var(--surface);box-shadow:0 24px 60px -20px rgb(0 0 0/.55);transition:translate .6s var(--ease)}
 .project__content{display:flex;flex-direction:column;align-items:flex-start}
 .project h3{margin-top:8px;font-size:clamp(1.6rem,2.8vw,2.4rem)}
 .project h3 a{transition:color .2s}
@@ -209,7 +216,7 @@ a:hover .arrow{transform:translateX(5px)}
 /* The first project is wider, with its assistant window beside the dashboard. */
 .project--featured{grid-template-columns:1fr;gap:clamp(24px,3vw,40px)}
 .project--featured .shot-main{width:80%;aspect-ratio:16/9;object-fit:cover;object-position:top}
-.project--featured .shot-panel{position:absolute;right:0;bottom:clamp(20px,3vw,44px);width:35%;border-radius:16px;background:none;box-shadow:0 2px 6px rgb(8 24 18/.14),0 28px 56px -16px rgb(8 24 18/.5)}
+.project--featured .shot-panel{position:absolute;right:clamp(22px,3.4vw,48px);bottom:clamp(22px,3.4vw,48px);width:35%;border-radius:16px;background:none;box-shadow:0 2px 6px rgb(8 24 18/.14),0 28px 56px -16px rgb(8 24 18/.5)}
 .project--featured .project__content{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);column-gap:clamp(28px,4.4vw,60px);align-items:start}
 .project--featured .project__content>*{grid-column:1}
 .project--featured .project__decision{grid-area:1/2/span 3;margin-top:0}
@@ -222,7 +229,7 @@ a:hover .arrow{transform:translateX(5px)}
 .projects-more{padding-top:clamp(56px,7vw,92px)}
 .projects--small{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);margin-top:26px}
 .project--small{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:24px;align-items:start}
-.project--small .project__media{overflow:clip;aspect-ratio:1;padding:16px 0 0 16px;border-radius:14px;background:var(--ground)}
+.project--small .project__media{overflow:clip;aspect-ratio:1;padding:16px 0 0 16px;border-radius:14px}
 .project--small .project__media img{width:auto;max-width:none;height:200px;border-radius:7px 0 0 0;object-fit:cover;object-position:left top}
 .project--small h3{margin-top:6px;font-size:1.3rem}
 .project--small .project__text{margin-top:8px;font-size:1rem}
@@ -244,7 +251,7 @@ a:hover .arrow{transform:translateX(5px)}
   }
 }
 @keyframes leave{to{translate:0 70px;opacity:.25}}
-@keyframes drift{from{translate:0 16px}to{translate:0 -16px}}
+@keyframes drift{from{translate:0 26px}to{translate:0 0}}
 
 /* About, skills, research, education */
 .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(36px,6vw,88px);align-items:start}
@@ -276,6 +283,8 @@ a:hover .arrow{transform:translateX(5px)}
 .records-title{margin:36px 0 14px;font-size:1.25rem;scroll-margin-top:96px}
 
 /* Contact and footer */
+/* The page closes on the deep teal the portrait opens with. */
+.contact,.footer--field{--field:#0b3d47}
 .contact{background:var(--field);color:var(--field-ink)}
 .contact__grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,7vw,96px);align-items:end;padding-block:var(--space) clamp(56px,7vw,88px)}
 .contact h2{font-size:clamp(2.4rem,4.8vw,4rem)}
@@ -343,7 +352,7 @@ a:hover .arrow{transform:translateX(5px)}
   .project--flip .project__media{order:0}
   .project--main:not(.project--featured) .project__media img{aspect-ratio:1/.95}
   .project--featured .project__media picture{display:none}
-  .project--featured .shot-panel{position:static;width:100%}
+  .project--featured .shot-panel{position:static;width:100%;margin-bottom:22px}
   .project--featured .project__content>*{grid-area:auto}
   .project--featured .project__decision{margin-top:18px}
   .project--featured .project__actions{margin-top:0;padding-top:20px}
