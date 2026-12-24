@@ -74,11 +74,25 @@ const sectionObserver = new IntersectionObserver((entries) => {
 }, { rootMargin: '-40% 0px -55%' });
 sections.forEach((section) => sectionObserver.observe(section));
 
-revealOnScroll('.section-heading, .project, .about-grid > div, .about-grid .facts > div, .skills > div, .research-card, .records-title, .records li, .contact__copy, .contact__actions');
+/* The whole page takes on the colour of the project being read. Without this
+   script, or with reduced motion, each project keeps its own coloured band. */
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('blend');
+  const inView = new Set();
+  const toneObserver = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => (isIntersecting ? inView.add(target) : inView.delete(target)));
+    const [current] = inView;
+    if (current) document.body.dataset.tone = current.dataset.tone;
+    else delete document.body.dataset.tone;
+  }, { rootMargin: '-50% 0px -50%' });
+  document.querySelectorAll('.project--main').forEach((project) => toneObserver.observe(project));
+}
+
+revealOnScroll('.section-heading, .project--main > *, .project--small, .projects-more, .about__intro, .skills > div, .research-card, .education-grid > h2, .records-title, .records li, .contact__copy, .contact__actions');
 
 /* Name the clicked project's image so browsers that support cross-page
    view transitions morph it into the case-study gallery. */
-document.querySelectorAll('a[href^="/case-study.html"]').forEach((link) => {
+document.querySelectorAll('a[href^="/work/"]').forEach((link) => {
   link.addEventListener('click', () => {
     document.querySelectorAll('[data-shot]').forEach((shot) => { shot.style.viewTransitionName = ''; });
     const shot = link.closest('.project')?.querySelector('[data-shot]');

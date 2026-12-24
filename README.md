@@ -6,13 +6,14 @@ A static portfolio focused on AI application development and Python/backend engi
 
 - **Type:** Mona Sans throughout, one self-hosted variable font (SIL Open Font
   License). Headings use its wider cut and body text its normal width.
-- **Colour:** deep ink blue for the hero and contact band, a clearer blue for
-  links and buttons, and marigold kept for the main action only. Each project
-  sits on a tint of its own interface colour. Light and dark themes follow the
-  system, and the toggle remembers the visitor's choice.
+- **Colour:** white or near-black pages, a cobalt hero and contact band, and one
+  pink accent behind the portrait. Each project has its own ground colour, set with
+  `data-tone` and used on both the homepage and its case study. Light and dark
+  themes follow the system, and the toggle remembers the visitor's choice.
 - **Motion:** `src/reveal.js` raises content into place as it is scrolled to.
   Only content that starts below the fold is ever hidden, and never without
-  JavaScript or with reduced motion. Scroll-linked effects and page-to-page
+  JavaScript or with reduced motion. `src/main.js` blends the page colour from one
+  project to the next; without it each project is a solid band. Scroll-linked effects and page-to-page
   transitions are progressive: older browsers simply show the page.
 
 The education section reflects the verified record: MCA CGPA **8.97 / 10**
@@ -21,11 +22,13 @@ The education section reflects the verified record: MCA CGPA **8.97 / 10**
 
 ## Projects and case studies
 
-Six projects are listed on the homepage. Each has a page at
-`/case-study.html?project=` followed by `fwms`, `finora`, `chit`, `rag`,
-`budget` or `upi`. Their text and galleries live in `src/case-study.js`.
+The homepage shows four main projects and two smaller ones. Each has its own page
+at `/work/<project>/`: `finora`, `fwms`, `rag`, `chit`, `budget` or `upi`. The text
+and galleries live in `src/studies.js`, `src/case-template.js` turns them into HTML,
+and `vite.config.js` writes one static page per project at build time, with its own
+title and link-preview image. Older `/case-study.html?project=` links redirect.
 
-Every screenshot was captured on 22 December 2026 from the current code of each
+Every screenshot was captured on 24 December 2026 (UPI: 22 December) from the current code of each
 project, running locally with fictional or synthetic data. How each one was made
 is recorded in `docs/CASE_STUDY_AUDIT.md`. **Never publish a capture that shows
 real people or real financial records**; both the institutional FWMS and the

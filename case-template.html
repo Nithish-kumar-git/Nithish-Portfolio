@@ -3,21 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Evidence-led project case studies by Nithish Kumar V." />
+    <meta name="description" content="{{description}}" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#f6f7fc" />
-    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="{{tone}}" />
+    <link rel="canonical" href="{{url}}" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="{{url}}" />
     <meta property="og:site_name" content="Nithish Kumar V" />
-    <meta property="og:title" content="Project case studies — Nithish Kumar V" />
-    <meta property="og:description" content="Case studies for FWMS, Finora, Chit Fund Analytics, Evidence-Grounded RAG, Home Budget and a UPI requirements study: architecture, decisions, testing and limits." />
-    <meta property="og:image" content="https://nithish-portfolio-seven.vercel.app/og-image.png" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:image" content="{{image}}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Nithish Kumar V, AI Application Developer" />
+    <meta property="og:image:alt" content="{{name}}, a project by Nithish Kumar V" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Project case studies — Nithish Kumar V" />
-    <meta name="twitter:description" content="Case studies for FWMS, Finora, Chit Fund Analytics, Evidence-Grounded RAG, Home Budget and a UPI requirements study: architecture, decisions, testing and limits." />
-    <meta name="twitter:image" content="https://nithish-portfolio-seven.vercel.app/og-image.png" />
+    <meta name="twitter:title" content="{{title}}" />
+    <meta name="twitter:description" content="{{description}}" />
+    <meta name="twitter:image" content="{{image}}" />
     <link rel="preload" href="/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       document.documentElement.classList.add('js');
@@ -26,11 +28,11 @@
         if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
       } catch {}
     </script>
-    <title>Case study — Nithish Kumar V</title>
+    <title>{{title}}</title>
   </head>
-  <body>
+  <body data-tone="{{key}}">
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header site-header--raised">
+    <header class="site-header">
       <div class="progress" aria-hidden="true"></div>
       <nav class="nav shell" aria-label="Case study navigation">
         <a class="brand" href="/">Nithish Kumar V</a>
@@ -44,7 +46,7 @@
         </div>
       </nav>
     </header>
-    <main id="main-content" tabindex="-1"><noscript><p class="shell noscript">Case studies need JavaScript. The projects are also described on the <a class="text-link" href="/#work">homepage</a>.</p></noscript></main>
+    <main id="main-content" tabindex="-1">{{study}}</main>
     <footer class="footer"><div class="shell"><a class="brand" href="/">Nithish Kumar V</a><span>© 2026</span></div></footer>
     <dialog class="lightbox-dialog" data-lightbox aria-label="Expanded project image">
       <button class="lightbox-dialog__close" type="button" data-close-lightbox aria-label="Close enlarged image">×</button>

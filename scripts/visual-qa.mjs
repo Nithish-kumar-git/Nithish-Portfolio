@@ -175,7 +175,7 @@ function trackPage(page, events) {
 }
 
 async function imageState(page) {
-  return page.locator('img[src]').evaluateAll((images) => images.map((image) => ({
+  return page.locator('img[src]:visible').evaluateAll((images) => images.map((image) => ({
     src: image.getAttribute('src'), currentSrc: image.currentSrc, alt: image.alt,
     loaded: image.complete && image.naturalWidth > 0,
     naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight,
@@ -188,7 +188,7 @@ async function imageState(page) {
 }
 
 async function loadImages(page) {
-  const images = page.locator('img[src]');
+  const images = page.locator('img[src]:visible');
   const count = await images.count();
   for (let index = 0; index < count; index += 1) {
     const image = images.nth(index);
@@ -279,13 +279,6 @@ async function run() {
     await assert(await desktop.page.locator('#certifications').count() === 1, 'Certifications section is missing.');
     await assert(await desktop.page.getByText('CGPA 8.97 / 10', { exact: true }).count() === 1, 'Verified MCA CGPA is missing.');
     await assert(await desktop.page.getByText('Cloud Computing Fundamentals', { exact: true }).count() === 1, 'Documented NPTEL credential is missing.');
-    results.desktop.fwmsPresentation = await desktop.page.locator('.project__media--fwms img').evaluate((image) => ({
-      objectFit: getComputedStyle(image).objectFit,
-      objectPosition: getComputedStyle(image).objectPosition,
-      naturalWidth: image.naturalWidth,
-      naturalHeight: image.naturalHeight,
-    }));
-    await assert(results.desktop.fwmsPresentation.objectFit === 'contain', 'FWMS capture is not presented without cropping.');
     await desktop.page.locator('.project--featured').hover();
     await desktop.page.locator('.project--featured .project__actions a').first().focus();
     results.interactions.projectCardHoverAndFocus = 'passed';
@@ -306,15 +299,15 @@ async function run() {
     await desktop.context.close();
 
     const caseStudies = [
-      { key: 'fwms', title: 'Faculty Workload Management System', galleryCount: 4 },
-      { key: 'finora', title: 'Finora', galleryCount: 6 },
+      { key: 'fwms', title: 'Faculty Workload Management System', galleryCount: 5 },
+      { key: 'finora', title: 'Finora', galleryCount: 7 },
       { key: 'chit', title: 'Chit Fund Analytics', galleryCount: 4 },
       { key: 'rag', title: 'Evidence-Grounded RAG', galleryCount: 2 },
       { key: 'budget', title: 'Home Budget', galleryCount: 3 },
       { key: 'upi', title: 'UPI Transaction Flow', galleryCount: 1 },
     ];
     for (const study of caseStudies) {
-      const view = await openPage(browser, { width: 1440, height: 1100 }, events, { url: `${baseUrl}case-study.html?project=${study.key}` });
+      const view = await openPage(browser, { width: 1440, height: 1100 }, events, { url: `${baseUrl}work/${study.key}/` });
       const record = { images: await loadImages(view.page) };
       record.overflow = await overflowState(view.page);
       await assert(!record.overflow.hasOverflow, `${study.key} case study has horizontal overflow.`);
@@ -411,13 +404,14 @@ async function run() {
     await assert(projectCards.length === 6 && projectCards.every(Boolean), 'All six projects should be fully visible in the mobile column.');
     results.interactions.mobileProjects = 'all six cards fit the viewport width';
 
-    const mobileCase = await openPage(browser, { width: 390, height: 844 }, events, { hasTouch: true, isMobile: true, url: `${baseUrl}case-study.html?project=fwms` });
+    const mobileCase = await openPage(browser, { width: 390, height: 844 }, events, { hasTouch: true, isMobile: true, url: `${baseUrl}work/fwms/` });
     results.caseStudies.fwms.mobileImages = await loadImages(mobileCase.page);
     results.caseStudies.fwms.mobileOverflow = await overflowState(mobileCase.page);
     await assert(!results.caseStudies.fwms.mobileOverflow.hasOverflow, 'Mobile FWMS case study has horizontal overflow.');
     const mobileGallery = mobileCase.page.locator('[data-gallery]');
     await mobileGallery.scrollIntoViewIfNeeded();
     const mobileGalleryImages = await mobileGallery.locator('img[src]').evaluateAll((images) => images.map((image) => image.complete && image.naturalWidth > 0));
+    await assert((await mobileGallery.locator('[data-gallery-image]').evaluate((image) => image.currentSrc)).endsWith('-phone.webp'), 'Phones should get the phone-sized capture.');
     await assert(mobileGalleryImages.every(Boolean), 'Mobile FWMS case study has an unloaded gallery image.');
     const mobileBefore = await mobileGallery.locator('[data-gallery-image]').getAttribute('src');
     const nextBounds = await mobileGallery.locator('[data-gallery-next]').boundingBox();
@@ -431,6 +425,17 @@ async function run() {
     results.screenshots.push('gallery-fwms-mobile-390.png');
     results.caseStudies.fwms.mobileGallery = 'touch next control passed';
     await mobileCase.context.close();
+
+    for (const [oldPath, newPath] of [['case-study.html?project=rag', '/work/rag/'], ['case-study.html', '/#work']]) {
+      const old = await openPage(browser, { width: 390, height: 844 }, events, { url: baseUrl + oldPath });
+      await old.page.waitForURL((url) => url.pathname + url.hash === newPath);
+      await old.context.close();
+    }
+    results.interactions.oldCaseStudyLinks = 'redirect to the new addresses';
+
+    const plain = await openPage(browser, { width: 1440, height: 900 }, events, { javaScriptEnabled: false, url: `${baseUrl}work/finora/` });
+    await assert(await plain.page.getByRole('heading', { name: 'Key decisions' }).isVisible(), 'Case study is empty without JavaScript.');
+    await plain.context.close();
 
     const reducedContext = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
     const reducedPage = await reducedContext.newPage();
