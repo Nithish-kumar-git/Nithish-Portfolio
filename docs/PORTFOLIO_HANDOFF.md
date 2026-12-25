@@ -1,6 +1,6 @@
 # Portfolio website — maintenance handoff
 
-Updated 24 December 2026 (Asia/Calcutta). This handoff governs factual content and safe resumption of the static portfolio.
+Updated 25 December 2026 (Asia/Calcutta). This handoff governs factual content and safe resumption of the static portfolio. For a short list of releases, see the [changelog](../CHANGELOG.md). The README was shortened on 25 December; its older release notes and check records are the ones kept below.
 
 ## RAG live demo — 25 December 2026
 
