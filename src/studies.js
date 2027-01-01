@@ -11,7 +11,7 @@ export const studies = {
     overview: 'A household finance app where a payment is recorded with an amount and one tap, or by the phone’s bank message, with budgets, wealth, a dated plan and a monthly report. The public demo opens a fictional household without sign-in, so every screen can be explored safely. A separate side, behind a sign-in, is for real records.',
     audience: 'A family that wants one answer to three questions: what do we have, what did we spend, and what has to be paid next. The demo lets anyone try it with made-up records.',
     gallery: [
-      { file: 'finora-dashboard', phone: true, alt: 'Finora home page for a fictional household with its total on a green card, each person’s share and category buttons for recording', caption: 'Home, with the total and one-tap recording.' },
+      { file: 'finora-dashboard', phone: true, alt: 'Finora home page for a fictional household with its total in gold on a navy card, each person’s share and category buttons for recording', caption: 'Home, with the total and one-tap recording.' },
       { file: 'finora-entry', phone: true, alt: 'Finora record window with a keypad showing 250 rupees, the account to pay from and category buttons', caption: 'Type the amount, tap what it was for.' },
       { file: 'finora-budgets', phone: true, alt: 'Finora budgets page with expected income and the month’s home budget', caption: 'Expected income and monthly budgets.' },
       { file: 'finora-wealth', phone: true, alt: 'Finora wealth page with a line of the total by month and accounts grouped by person', caption: 'Wealth, by person or by kind.' },

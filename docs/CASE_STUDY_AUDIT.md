@@ -14,7 +14,7 @@ homepage, and `og-` files are link previews made from them.
 | Project | Source commit | Images | Data shown |
 | --- | --- | --- | --- |
 | FWMS | `fed73ba` | `fwms-preferences`, `fwms-allocation`, `fwms-reports`, `fwms-approval`, `fwms-dashboard` | Local PostgreSQL. All staff names, codes and emails were replaced with invented ones (tree and plant surnames, `DEMO01` codes) before capture. Allocations come from running the real engine. The demo-mode banner was dismissed with its own close button. |
-| Finora | `7a92a4c` | `finora-dashboard`, `finora-entry`, `finora-budgets`, `finora-wealth`, `finora-plan`, `finora-report`, `finora-assistant`, `finora-assistant-panel` | Captured 1 January 2027. The app's built-in fictional household. The assistant is shown before any question is asked, so no answer is staged. |
+| Finora | `2f8063f` | `finora-dashboard`, `finora-entry`, `finora-budgets`, `finora-wealth`, `finora-plan`, `finora-report`, `finora-assistant`, `finora-assistant-panel` | Captured 1 January 2027. The app's built-in fictional household. The assistant is shown before any question is asked, so no answer is staged. |
 | Chit Fund Analytics | `43c10ac` | `chit-dashboard`, `chit-summary`, `chit-rounds`, `chit-verification` | Three invented chits served by a local stand-in for Supabase. Amounts follow the app's own formula. |
 | Evidence-Grounded RAG | `f3800c7` | `rag-answer`, `rag-abstention` | The hosted demo's interface and fictional sample documents. The page ran locally and replayed the answers, quotes and scores that the hosted demo returned with live Gemini on 25 December 2026. |
 | Home Budget | `c145c55` | `budget-overview`, `budget-history`, `budget-tools` | Invented entries in local storage. |
