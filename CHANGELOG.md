@@ -4,7 +4,7 @@ Notable changes, newest first.
 
 ## January 2027
 
-- **1 Jan** Finora case study and pictures updated for its new version.
+- **1 Jan** Finora case study and pictures updated for its new version, then again for keypad recording, cards and phone capture.
 
 ## December 2026
 
