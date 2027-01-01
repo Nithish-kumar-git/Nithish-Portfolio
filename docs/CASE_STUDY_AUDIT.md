@@ -14,7 +14,7 @@ homepage, and `og-` files are link previews made from them.
 | Project | Source commit | Images | Data shown |
 | --- | --- | --- | --- |
 | FWMS | `fed73ba` | `fwms-preferences`, `fwms-allocation`, `fwms-reports`, `fwms-approval`, `fwms-dashboard` | Local PostgreSQL. All staff names, codes and emails were replaced with invented ones (tree and plant surnames, `DEMO01` codes) before capture. Allocations come from running the real engine. The demo-mode banner was dismissed with its own close button. |
-| Finora | `566a0da` | `finora-dashboard`, `finora-assistant`, `finora-assistant-panel`, `finora-expenses`, `finora-budgets`, `finora-assets`, `finora-goals`, `finora-report` | The app's built-in synthetic household. The assistant is shown before any question is asked, so no answer is staged. |
+| Finora | `83680aa` | `finora-dashboard`, `finora-entry`, `finora-budgets`, `finora-wealth`, `finora-plan`, `finora-report`, `finora-assistant`, `finora-assistant-panel` | Captured 1 January 2027. The app's built-in fictional household. The assistant is shown before any question is asked, so no answer is staged. |
 | Chit Fund Analytics | `43c10ac` | `chit-dashboard`, `chit-summary`, `chit-rounds`, `chit-verification` | Three invented chits served by a local stand-in for Supabase. Amounts follow the app's own formula. |
 | Evidence-Grounded RAG | `f3800c7` | `rag-answer`, `rag-abstention` | The hosted demo's interface and fictional sample documents. The page ran locally and replayed the answers, quotes and scores that the hosted demo returned with live Gemini on 25 December 2026. |
 | Home Budget | `c145c55` | `budget-overview`, `budget-history`, `budget-tools` | Invented entries in local storage. |
@@ -28,11 +28,12 @@ homepage, and `og-` files are link previews made from them.
   The project documentation records role-based workflow, preference collection,
   workload allocation and Excel export; the public case study does not assert
   institutional adoption or production readiness.
-- **Finora:** the local source documents a React/Vite application with Zustand,
-  FastAPI, SQLAlchemy/PostgreSQL, Gemini and a public synthetic household
-  experience. Public-demo edits are browser-local; personal cloud
-  synchronization is explicitly incomplete. The synthetic chat has a
-  server-owned example and is not a personal-data upload path.
+- **Finora:** React/Vite frontend, FastAPI and Gemini for the demo assistant.
+  The demo is a fictional household kept in the browser. The signed-in side
+  shares records with Life Calendar, has no assistant and no public
+  registration. The assistant has a server-owned example and is not a
+  personal-data upload path. The older PostgreSQL household API is still in the
+  repository but this frontend does not use it.
 - **Chit Fund Analytics:** the accessible repository and screenshots support an
   authenticated review workflow for messages, expected calculations,
   discrepancies and cash-flow records. It must be described as

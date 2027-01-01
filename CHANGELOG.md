@@ -2,6 +2,10 @@
 
 Notable changes, newest first.
 
+## January 2027
+
+- **1 Jan** Finora case study and pictures updated for its new version.
+
 ## December 2026
 
 - **25 Dec** Resume updated ([#8](https://github.com/Nithish-kumar-git/Nithish-Portfolio/pull/8)). RAG live demo added with new pictures ([#7](https://github.com/Nithish-kumar-git/Nithish-Portfolio/pull/7)).
